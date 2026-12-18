@@ -9,8 +9,12 @@ LOG="$HOME/Library/Logs/feras-portfolio-update.log"
   echo "---- $(date '+%F %T')"
   git pull --rebase --autostash -q || true
   node scripts/update-stats.mjs
+  # stats.json carries a date stamp; only rebuild when the numbers or profile changed
+  if git diff --quiet -I'"updated"' -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ] && [ "${FORCE:-0}" != 1 ]; then
+    git checkout -q -- data/stats.json; echo "no changes"; exit 0
+  fi
   node cv/build.mjs
-  git add data/stats.json data/profile.json cv/ assets/
+  git add data/ cv/ assets/
   if git diff --cached --quiet; then
     echo "no changes"
   else
