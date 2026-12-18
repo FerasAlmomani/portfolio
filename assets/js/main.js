@@ -29,6 +29,22 @@ function setMenu(open) {
 burger?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger?.focus(); } });
 mmenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+// event photo lightbox
+const lb = $('#lb');
+if (lb) {
+  const img = $('img', lb), cap = $('figcaption', lb);
+  let set = [], idx = 0;
+  const show = (i) => { idx = (i + set.length) % set.length; const a = set[idx]; img.src = a.getAttribute('href'); img.alt = cap.textContent = a.getAttribute('aria-label').replace(/ \(open photo\)$/, ''); img.width = +a.dataset.w; img.height = +a.dataset.h; };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.ev-ph'); if (!a) return;
+    e.preventDefault(); set = [...a.closest('.ev').querySelectorAll('.ev-ph')]; show(set.indexOf(a));
+    lb.showModal(); window.__lenis?.stop();
+  });
+  lb.addEventListener('close', () => { window.__lenis?.start(); img.removeAttribute('src'); });
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('.lb-x')) lb.close(); else if (e.target.closest('.lb-p')) show(idx - 1); else if (e.target.closest('.lb-n')) show(idx + 1); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  document.querySelectorAll('.ev-more').forEach((m) => m.addEventListener('click', () => m.closest('.ev').querySelectorAll('.ev-ph')[4]?.click()));
+}
 matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
 // highlight the section in view in both menus
@@ -37,7 +53,7 @@ const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
   if (!en.isIntersecting) return;
   navLinks.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['about', 'work', 'products', 'experience', 'projects', 'contact'].forEach((id) => { const el = document.getElementById(id); el && spy.observe(el); });
+['about', 'work', 'products', 'experience', 'projects', 'events', 'contact'].forEach((id) => { const el = document.getElementById(id); el && spy.observe(el); });
 
 /* ------------------------------------------------------------------ three.js */
 // let the prerendered page paint first; build the WebGL scene when the main thread is idle

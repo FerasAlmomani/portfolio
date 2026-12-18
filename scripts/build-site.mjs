@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepare, renderAll } from '../assets/js/render.js';
+import { prepare, renderAll, renderEvents } from '../assets/js/render.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -20,7 +20,9 @@ const num = (k) => (ctx.S[k] ?? 0).toLocaleString('en-US');
 
 /* ---------- index.html ---------- */
 let html = read('index.html');
-const out = renderAll(ctx);
+let E = [];
+try { E = JSON.parse(read('data/events.json')); } catch {}
+const out = { ...renderAll(ctx), eventGrid: renderEvents(E) };
 for (const [id, h] of Object.entries(out)) {
   const re = new RegExp(`(id="${id}"[^>]*>)<!--R-->[\\s\\S]*?<!--/R-->`);
   if (!re.test(html)) throw new Error(`marker missing for #${id}`);
@@ -58,6 +60,17 @@ const ld = {
       hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: P.education.degree, recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Yarmouk University' } }, ...(P.credentials || []).map((c) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: c.name, url: c.url, dateCreated: c.date, recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Al Hussein Technical University' } }))],
       knowsAbout: skills,
       knowsLanguage: ['Arabic', 'English']
+    },
+    {
+      '@type': 'ItemList', '@id': SITE + '#events', name: 'Events, hackathons and conferences attended by Feras Almomani',
+      itemListElement: E.map((e, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: {
+          '@type': 'Event', name: e.event, startDate: e.date, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          location: { '@type': 'Place', name: e.place, address: { '@type': 'PostalAddress', addressCountry: 'JO' } },
+          image: e.photos.slice(0, 3).map((p) => absUrl(p.src)), attendee: person
+        }
+      }))
     },
     {
       '@type': 'ItemList', '@id': SITE + '#projects', name: 'Products and projects by Feras Almomani',
@@ -158,6 +171,7 @@ md.push('', '## Client websites (company projects at Nerdberry; repositories are
 for (const c of ctx.clients) md.push(`- ${c.name}${c.url ? ` (${c.url})` : ''}: ${c.sector}. ${c.note}`);
 md.push('', '## Skills', '', ...P.skills.map((g) => `- ${g.group}: ${g.items.join(', ')}`));
 md.push('', '## Awards', '', ...P.awards.map((a) => `- ${a}`));
+if (E.length) md.push('', '## Events attended (with photos on the portfolio)', '', ...E.map((e) => `- ${e.event}: ${e.date}, ${e.place}`));
 md.push('', '## Leadership', '', ...P.leadership.map((l) => `- ${l}`), '');
 writeFileSync(join(root, 'llms.txt'), md.join('\n'));
 

@@ -73,3 +73,12 @@ export function renderAll(ctx) {
   out.skillGroups = P.skills.map((g) => `<div class="reveal"><h4>${esc(g.group)}</h4><p>${esc(g.items.join(' · '))}</p></div>`).join('');
   return out;
 }
+
+// Event gallery (build-time only; data/events.json)
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (d) => { const [y, m] = String(d).split('-'); return m ? `${MON[+m - 1]} ${y}` : y; };
+export function renderEvents(E = []) {
+  return E.map((e) => `
+  <article class="ev reveal"><div class="ev-shots n${Math.min(e.photos.length, 4)}">${e.photos.slice(0, 4).map((p, i) => `<a href="${esc(p.src)}" class="ev-ph" data-w="${p.w}" data-h="${p.h}" aria-label="${esc(p.alt)} (open photo)"><img src="${esc(p.thumb)}" alt="${esc(p.alt)}" width="${Math.round(p.w * 480 / Math.max(p.w, p.h))}" height="${Math.round(p.h * 480 / Math.max(p.w, p.h))}" loading="lazy" decoding="async"></a>`).join('')}${e.photos.length > 4 ? `<span class="ev-more">+${e.photos.length - 4}</span>` : ''}</div>
+  <div class="ev-meta"><h3>${esc(e.event)}</h3><p><time datetime="${esc(e.date)}">${fmtDate(e.date)}</time> · ${esc(e.place)}</p></div>${e.photos.slice(4).map((p) => `<a href="${esc(p.src)}" class="ev-ph" hidden data-w="${p.w}" data-h="${p.h}" aria-label="${esc(p.alt)}"></a>`).join('')}</article>`).join('');
+}

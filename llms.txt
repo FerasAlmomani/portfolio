@@ -107,6 +107,20 @@ All client projects were built at Nerdberry; repositories are private to the com
 - Certificates: HTUx, Al Hussein Technical University, Full Stack Web Development pathway: Basic Concepts, HTML (Jul 2024) and CSS (Jul 2024), verified credentials; NVIDIA Deep Learning Institute workshop, Building Transformer-Based NLP Applications (2025); Basic Concepts in Cybersecurity (National Cybersecurity Center, Jordan, 2023).
 - Events attended: Google DevFest On Campus (Yarmouk, 2023), DevFest Amman 2024 (GDG Amman), Pocket Gamer Connects Jordan 2024 and Aqaba 2025, UNESCO Global Media and Information Literacy Week 2024, Digital Cooperation and Development Forum 2025 (UN ESCWA), HTUx Career Pathways 2024–2025, Xpand Conference 2025, C8 2025.
 
+## Events attended (with photos on the portfolio)
+
+- Xpand Conference 2025: 2025-10-04, Middle East University (MEU), Amman
+- Graduation, Yarmouk University: 2025-08-16, Yarmouk University, Irbid
+- FinTech Rally 2025 (JoPACC): 2025-07, Amman
+- SAXEED.ECO & DAAD Sustainability Hackathon: 2025-06-23, Jordan University of Science and Technology, Irbid
+- Digital Cooperation and Development Forum (DCDF 2.0, UN ESCWA): 2025-02-23, Amman
+- DevFest Amman 2024 (GDG Amman): 2024-12-13, Amman
+- Pocket Gamer Connects Jordan 2024: 2024-11-09, Hilton Dead Sea, Jordan
+- UNESCO Global Media & Information Literacy Week 2024: 2024-10-30, Fairmont Amman, Amman
+- Discover HTUx: 2024-08-27, Yarmouk University, Irbid
+- Yarmouk University student council / CS department representative: 2024, Yarmouk University, Irbid
+- NASA Space Apps Challenge 2023: 2023-10-07, Amman (Al Hussein Technical University)
+
 ## Leadership
 
 - Elected Computer Science Department Representative, Yarmouk University student council (elected 2024; term extended by the university through 2025): represented 500+ CS students and organised technical seminars.
