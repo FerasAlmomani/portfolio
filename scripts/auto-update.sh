@@ -21,4 +21,9 @@ LOG="$HOME/Library/Logs/feras-portfolio-update.log"
     git commit -qm "chore: auto-update stats and CV ($(date +%F))"
     git push -q && echo "published"
   fi
+  # refresh the stats table on the GitHub profile README
+  node scripts/update-profile-readme.mjs
+  if [ -d ../profile/.git ] && ! git -C ../profile diff --quiet; then
+    git -C ../profile commit -qam "chore: update stats ($(date +%F))" && git -C ../profile push -q && echo "profile updated"
+  fi
 } >> "$LOG" 2>&1
