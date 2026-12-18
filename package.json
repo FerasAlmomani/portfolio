@@ -1,0 +1,11 @@
+{
+  "name": "feras-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stats": "node scripts/update-stats.mjs",
+    "cv": "node cv/build.mjs",
+    "update": "node scripts/update-stats.mjs && node cv/build.mjs"
+  },
+  "devDependencies": { "docx": "^9.0.0" }
+}

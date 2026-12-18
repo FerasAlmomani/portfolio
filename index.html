@@ -1,228 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feras Almomani - Computer Science Professional</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feras Almomani · Full-Stack Software Engineer</title>
+<meta name="description" content="Feras Almomani, full-stack software engineer in Amman, Jordan. Drupal 11, PHP, JavaScript and Swift. 570+ merged pull requests across 28 production codebases, 20 client sites and native macOS apps.">
+<meta property="og:title" content="Feras Almomani · Full-Stack Software Engineer">
+<meta property="og:description" content="Drupal 11 · PHP · JavaScript · Swift. Production client sites, CRM integrations, analytics and native macOS apps.">
+<meta property="og:image" content="https://ferasalmomani.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2306060a'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='800' font-size='30' fill='%23c8ff3d'>FA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Feras Almomani","jobTitle":"Full-Stack Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Amman","addressCountry":"JO"},"url":"https://ferasalmomani.github.io/portfolio/","sameAs":["https://github.com/FerasAlmomani","https://www.linkedin.com/in/feras-almomani"],"alumniOf":"Yarmouk University","knowsAbout":["Drupal","PHP","JavaScript","Swift","Technical SEO","Google Analytics 4"]}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
-    <!-- Hero Section -->
-    <header class="hero">
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="logo">
-                    <a href="#home">FA</a>
-                </div>
-                
-                <div class="nav-elements">
-                    <ul class="nav-links">
-                        <li><a href="#about" class="nav-link">About</a></li>
-                        <li><a href="#experience" class="nav-link">Experience</a></li>
-                        <li><a href="#skills" class="nav-link">Skills</a></li>
-                        <li><a href="#projects" class="nav-link">Projects</a></li>
-                        <li><a href="#contact" class="nav-link">Contact</a></li>
-                    </ul>
-                    
-                    <button class="theme-toggle" onclick="toggleDarkMode()">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    
-                    <div class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-            </div>
-        </nav>
-        
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Feras Almomani</h1>
-                <h2>Computer Science Professional | Full-Stack Developer</h2>
-                <p>A passionate and innovative Computer Science student dedicated to solving complex problems through programming and technology.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn primary">Get in Touch</a>
-                    <a href="#projects" class="btn secondary">View Projects</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="assests\profile-photo.jpg" alt="Feras Almomani" class="profile-photo">
-            </div>
-        </div>
-    </header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="loader" id="loader"><span>FA</span><i></i></div>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>As a computer science student, I am passionate about discovering innovative solutions to complex problems. I am constantly seeking to expand my knowledge and skills in programming, data structures, algorithms, and various other areas of computer science.</p>
-                    
-                    <p>I am a detail-oriented individual with strong analytical skills and problem-solving abilities. I enjoy working collaboratively with others, as I believe that teamwork is essential to success in the technology industry.</p>
-                    
-                    <p>In addition to my technical skills, I am also committed to staying up-to-date with the latest industry trends and advancements. I am always seeking new opportunities to learn and grow, and I believe that continuous learning is key to success in any field.</p>
-                    
-                    <p>Overall, I am excited to be a computer science student and look forward to contributing my skills, knowledge, and passion to the technology industry.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<header class="nav">
+  <a href="#top" class="logo">FA<span>.</span></a>
+  <nav>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#products">Products</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn sm" href="cv/Feras_Almomani_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
+</header>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-        <h2>Skills & Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Programming & Development</h3>
-                <ul>
-                    <li>Python</li>
-                    <li>Java</li>
-                    <li>PHP</li>
-                    <li>JavaScript</li>
-                    <li>HTML/CSS</li>
-                    <li>OOP</li>
-                </ul>
-            </div>
-            <div class="skill-category">
-                <h3>Technologies</h3>
-                <ul>
-                    <li>Databases</li>
-                    <li>Linux</li>
-                    <li>Web Development</li>
-                </ul>
-            </div>
-            <div class="skill-category">
-                <h3>Soft Skills</h3>
-                <ul>
-                    <li>Teamwork</li>
-                    <li>Management</li>
-                    <li>Logical Thinking</li>
-                    <li>Communication</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow reveal"><span class="dot"></span> Open to full-time roles · Remote / Amman</p>
+    <h1 class="mega" aria-label="Feras Almomani">
+      <span class="line"><span class="split">FERAS</span></span>
+      <span class="line"><span class="split outline">ALMOMANI</span></span>
+    </h1>
+    <p class="lead reveal">Full-stack software engineer building production <b>Drupal 11</b> platforms, CRM and analytics pipelines, and native <b>macOS</b> apps in Swift.</p>
+    <div class="cta reveal">
+      <a class="btn" href="#work">See the work</a>
+      <a class="btn ghost" href="cv/Feras_Almomani_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+  </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <h2>Work Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>Representative of the Computer Science Department</h3>
-                    <p class="company">Yarmouk University</p>
-                    <p class="date">05/2024 - Present</p>
-                    <ul class="achievements">
-                        <li>Leading departmental initiatives and student representation</li>
-                        <li>Coordinating between faculty and students</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <h3>Student</h3>
-                    <p class="company">Yarmouk University</p>
-                    <p class="date">10/2021 - Present</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="stat"><b data-count="merged">0</b><span>merged pull requests</span></div>
+    <div class="stat"><b data-count="commits">0</b><span>commits shipped</span></div>
+    <div class="stat"><b data-count="clientRepos">0</b><span>production codebases</span></div>
+    <div class="stat"><b data-count="liveSites">0</b><span>client sites live</span></div>
+  </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section">
-        <h2>Notable Projects & Achievements</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>NASA Space Apps Amman Hackathon 2023</h3>
-                <p class="achievement">3rd Place Winner</p>
-                <p>Collaborated with a team to develop a solution that ranked among the top 3 out of 40 teams.</p>
-                <div class="project-tags">
-                    <span>Hackathon</span>
-                    <span>Team Collaboration</span>
-                    <span>Innovation</span>
-                </div>
-            </div>
-            <div class="project-card">
-                <h3>IEEEXtreme 16.0 Participant</h3>
-                <p>Competed in a 24-hour global programming challenge, enhancing problem-solving and coding skills.</p>
-                <div class="project-tags">
-                    <span>Competitive Programming</span>
-                    <span>Problem Solving</span>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="portrait tilt"><img src="assets/img/feras.webp" alt="Portrait of Feras Almomani" width="720" height="720" loading="lazy"><div class="ring"></div></div>
+    <div class="about-copy">
+      <h2 class="h2 reveal">I turn designs into <em>fast, editable, measurable</em> products.</h2>
+      <p class="reveal" id="summary"></p>
+      <ul class="chips reveal">
+        <li>Drupal 11</li><li>PHP</li><li>JavaScript</li><li>Swift</li><li>GTM / GA4</li><li>Technical SEO</li><li>Claude Code</li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education-section">
-        <h2>Education & Certifications</h2>
-        <div class="education-grid">
-            <div class="education-card">
-                <h3>Bachelor's Degree in Computer Science</h3>
-                <p class="institution">Yarmouk University</p>
-                <p class="date">10/2021 - 05/2025</p>
-            </div>
-            
-            <div class="certifications">
-                <h3>Certifications</h3>
-                <ul>
-                    <li>
-                        <span class="cert-name">CSS Certification</span>
-                        <span class="cert-issuer">Al Hussein Technical University (HTU)</span>
-                        <span class="cert-date">07/2024</span>
-                    </li>
-                    <li>
-                        <span class="cert-name">HTML Certification</span>
-                        <span class="cert-issuer">HTU</span>
-                        <span class="cert-date">07/2024</span>
-                    </li>
-                    <li>
-                        <span class="cert-name">Basic Concepts in Cybersecurity</span>
-                        <span class="cert-issuer">National Cybersecurity Center, Jordan</span>
-                        <span class="cert-date">02/2023</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
+  <!-- WORK: 3D helix -->
+  <section class="work" id="work">
+    <div class="work-pin">
+      <div class="work-head">
+        <p class="eyebrow">Selected client work</p>
+        <h2 class="h2">Live sites I build &amp; maintain</h2>
+      </div>
+      <div class="work-card" id="workCard" aria-live="polite">
+        <span class="idx" id="wcIdx">01</span>
+        <h3 id="wcName">—</h3>
+        <p class="meta" id="wcMeta"></p>
+        <p id="wcNote"></p>
+        <a id="wcLink" class="btn sm" href="#" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="work-progress"><i id="wcBar"></i></div>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <h2>Get in Touch</h2>
-        <div class="contact-content">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <a href="mailto:ferasalmomani1@gmail.com">ferasalmomani1@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <a href="tel:+962775251587">+962 775 251 587</a>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Amman, Jordan</span>
-                </div>
-            </div>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/feras-almomani/" target="_blank" class="social-link">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/FerasAlmomani" target="_blank" class="social-link">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+  <!-- GRID of every client -->
+  <section class="grid-wrap" id="clients">
+    <div class="sec-head"><p class="eyebrow">Every codebase</p><h2 class="h2">All client projects</h2>
+      <p class="muted">Merged pull request counts are pulled live from GitHub. Updated <span id="updated"></span>.</p></div>
+    <div class="grid" id="clientGrid"></div>
+  </section>
 
-    <footer>
-        <p>&copy; 2024 Feras Almomani. All rights reserved.</p>
-    </footer>   
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="sec-head"><p class="eyebrow">Things I build on my own</p><h2 class="h2">Products &amp; open source</h2></div>
+    <div class="prod-list" id="prodList"></div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="sec-head"><p class="eyebrow">Experience</p><h2 class="h2">Where I've shipped</h2></div>
+    <div id="expList"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="sec-head"><p class="eyebrow">Hackathons &amp; academic</p><h2 class="h2">Built under pressure</h2></div>
+    <div class="proj-grid" id="projList"></div>
+  </section>
+
+  <!-- SKILLS marquee -->
+  <section class="skills" id="skills">
+    <div class="marquee"><div class="track" id="mq1"></div></div>
+    <div class="marquee rev"><div class="track" id="mq2"></div></div>
+    <div class="skill-groups" id="skillGroups"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="eyebrow">Let's work together</p>
+    <h2 class="mega small"><a href="mailto:ferasalmomani1@gmail.com" class="mail">ferasalmomani1<wbr>@gmail.com</a></h2>
+    <div class="cta">
+      <a class="btn" href="cv/Feras_Almomani_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn ghost" href="cv/Feras_Almomani_CV.docx">CV (Word)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/feras-almomani" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/FerasAlmomani" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <footer>© <span id="yr"></span> Feras Almomani · Amman, Jordan · Built with Three.js &amp; GSAP</footer>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
