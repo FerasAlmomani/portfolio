@@ -420,12 +420,25 @@
     {
       "name": "Marina Guardian",
       "context": "NASA Space Apps Challenge 2023 · Team Space-Bound · Global Nominee (3rd place, Amman)",
-      "stack": "JavaScript, 3D globe, NOAA NERRS data",
+      "stack": "JavaScript, Vite, three.js, globe.gl, USGS live water data, NOAA NERRS",
       "bullets": [
-        "Built for the \"What's Up With This Water?\" challenge: an interactive 3D globe where each marked body of water shows water quality, endangered species, how to protect them, responsible-recreation tips and where the water comes from.",
-        "Selected as a Global Nominee from the Amman event (3rd of 40 teams)."
+        "Interactive 3D globe of 24 waters for the \"What's Up With This Water?\" challenge: water quality, endangered species, protection actions and where each water comes from. Global Nominee, 3rd of 40 teams in Amman.",
+        "Rebuilt with live USGS sensor data for 10 stations and a 0–10 swim index; Lighthouse 100 for performance, accessibility and SEO."
       ],
-      "links": []
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://ferasalmomani.github.io/marina-guardian/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/FerasAlmomani/marina-guardian"
+        }
+      ],
+      "shot": "assets/shots/marina.webp",
+      "cvBullets": [
+        "Interactive 3D globe of 24 waters with live USGS sensor data, endangered species and protection actions; Global Nominee, 3rd of 40 teams in Amman."
+      ]
     },
     {
       "name": "Budgetly: AI-Powered Student Finance Platform",

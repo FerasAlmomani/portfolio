@@ -60,7 +60,7 @@ ${P.experience.map((e) => `<div class="r"><span>${esc(e.role)}</span><span>${esc
 
 <h2>Projects</h2>
 ${products.map((p) => `<div class="r"><span>${esc(p.name)} (${esc(p.kind)})</span><span></span></div><ul><li>${esc(p.desc)}${esc(plink(p))}</li></ul>`).join('')}
-${cvProjects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span></div><div class="s">${esc(p.context)} | ${esc(p.stack)}${plinks(p) ? ' | ' + esc(plinks(p)) : ''}</div>${ul(p.bullets)}`).join('')}
+${cvProjects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span></div><div class="s">${esc(p.context)} | ${esc(p.stack)}${plinks(p) ? ' | ' + esc(plinks(p)) : ''}</div>${ul(p.cvBullets || p.bullets)}`).join('')}
 
 <h2>Education</h2>
 <div class="r"><span>${esc(P.education.degree)}, ${esc(P.education.school)}</span><span>${esc(P.education.dates)}</span></div>
@@ -105,7 +105,7 @@ const kids = [
   ]),
   heading('Projects'),
   ...products.flatMap((p) => [rowLine(`${p.name} (${p.kind})`), bullet(`${p.desc}${plink(p)}`)]),
-  ...cvProjects.flatMap((p) => [rowLine(p.name), para(run(`${p.context} | ${p.stack}${plinks(p) ? ' | ' + plinks(p) : ''}`, { italics: true })), ...p.bullets.map(bullet)]),
+  ...cvProjects.flatMap((p) => [rowLine(p.name), para(run(`${p.context} | ${p.stack}${plinks(p) ? ' | ' + plinks(p) : ''}`, { italics: true })), ...(p.cvBullets || p.bullets).map(bullet)]),
   heading('Education'),
   rowLine(`${P.education.degree}, ${P.education.school}`, P.education.dates), para(run(P.education.detail)),
   heading('Leadership'), ...P.leadership.slice(0, 2).map(bullet),
