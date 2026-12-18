@@ -61,6 +61,8 @@ export function renderAll(ctx) {
   <article class="proj reveal">${p.shot ? `<img src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy" style="border-radius:14px;margin-bottom:18px;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%">` : ''}<span class="ctx">${esc(p.context)}</span><h3>${esc(p.name)}</h3>
   <div class="stack">${esc(p.stack)}</div>${p.bullets.map((b) => `<p>${esc(b)}</p>`).join('')}${(p.links || []).length ? `<div class="links" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${p.links.map((l, i) => `<a class="btn sm ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}</article>`).join('');
 
+  out.awardList = P.awards.map((a) => { const i = a.indexOf(':'); if (i < 0) return `<li class="reveal"><b>${esc(a.replace(/\.$/, ''))}</b></li>`; return `<li class="reveal"><b>${esc(a.slice(0, i))}</b><span>${esc(a.slice(i + 1).trim())}</span></li>`; }).join('');
+
   const all = P.skills.flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, '')));
   const half = Math.ceil(all.length / 2);
   const mq = (arr) => { const h = arr.map((s) => `<span>${esc(s)}</span>`).join(''); return h + h; };

@@ -19,7 +19,7 @@ const products = P.products.filter((p) => ['Trackrim', 'ClipShelf', 'Marasim'].i
 const plink = (p) => (p.url || p.repo) ? ' ' + host(p.url || p.repo) : '';
 const clientNames = P.clients.filter((c) => c.url).map((c) => c.name);
 const cvSkills = P.skills.filter((g) => g.group !== 'Practice');
-const cvAwards = P.awards.filter((a) => !/^(FinTech Rally|NASA Space Apps Challenge 2024|IEEEXtreme|SAXEED|Bridging Cultural|IEEE Computer Society SYP|Events:)/.test(a));
+const cvAwards = P.awards.filter((a) => !/^(FinTech Rally|NASA Space Apps Challenge 2024|IEEEXtreme|SAXEED|Bridging Cultural|IEEE Computer Society SYP|Events attended:)/.test(a));
 cvAwards.splice(1, 0, 'IEEEXtreme 16.0 and 17.0; SAXEED.ECO & DAAD Sustainability Hackathon 2025; NASA Space Apps 2024; INJAZ × MIT wearable-tech workshop 2025 (certificate).');
 const cvProjects = P.projects.filter((p) => !/Orrery/.test(p.name));
 const plinks = (p) => (p.links || []).map((l) => host(l.url)).join(' | ');
