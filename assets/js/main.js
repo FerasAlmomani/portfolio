@@ -49,6 +49,10 @@ $('#prodList').innerHTML = P.products.map((p) => `
       ${p.status ? `<span class="chip">${esc(p.status)}</span>` : ''}</div></div>
   </article>`).join('');
 
+$('#labList').innerHTML = (P.lab || []).map((p) => `
+  <article class="proj reveal"><span class="ctx">${esc(p.context)}</span><h3>${esc(p.name)}</h3>
+  <div class="stack">${esc(p.stack)}</div><p>${esc(p.desc)}</p></article>`).join('');
+
 // experience
 $('#expList').innerHTML = P.experience.map((e) => `
   <div class="job reveal"><div class="when"><b>${esc(e.company)}</b>${esc(e.dates)}<br>${esc(e.location)}</div>
@@ -71,11 +75,12 @@ $('#skillGroups').innerHTML = P.skills.map((g) => `<div class="reveal"><h4>${esc
 
 // mobile menu
 const burger = $('#burger');
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); } });
 burger?.addEventListener('click', () => {
   const open = document.documentElement.classList.toggle('menu-open');
   burger.setAttribute('aria-expanded', open);
 });
-document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); }));
+document.querySelectorAll('#mmenu a').forEach((a) => a.addEventListener('click', () => { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); }));
 
 /* ------------------------------------------------------------------ three.js */
 const canvas = $('#gl');

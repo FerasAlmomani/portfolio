@@ -8,7 +8,7 @@
   "linkedin": "https://www.linkedin.com/in/feras-almomani",
   "github": "https://github.com/FerasAlmomani",
   "website": "https://ferasalmomani.github.io/portfolio/",
-  "summary": "Full-stack software engineer with production experience shipping {{merged}}+ merged pull requests across {{clientRepos}} client codebases: custom Drupal 11 and PHP modules, CRM and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. Strong CS fundamentals and daily, disciplined use of AI-assisted development (Claude Code, Codex).",
+  "summary": "Full-stack software engineer with production experience shipping {{merged}}+ merged pull requests across {{clientRepos}} client codebases: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.",
   "skills": [
     {
       "group": "Languages",
@@ -22,6 +22,20 @@
         "SQL",
         "HTML5",
         "CSS3 / SCSS"
+      ]
+    },
+    {
+      "group": "AI-Native Engineering",
+      "items": [
+        "Claude Code",
+        "OpenAI Codex",
+        "Google Antigravity",
+        "Higgsfield (AI image & video)",
+        "Agentic workflows & multi-agent orchestration",
+        "MCP servers & tool integrations",
+        "Prompt engineering",
+        "LLM APIs (Anthropic, OpenAI, Gemini)",
+        "AI-assisted code review & QA"
       ]
     },
     {
@@ -86,14 +100,12 @@
       ]
     },
     {
-      "group": "AI & Practice",
+      "group": "Practice",
       "items": [
-        "Claude Code",
-        "OpenAI Codex",
-        "LLM API integration",
         "Code review",
-        "QA & E2E testing",
-        "Agile / Scrum"
+        "QA & E2E testing (Playwright)",
+        "Agile / Scrum",
+        "Technical writing"
       ]
     }
   ],
@@ -101,20 +113,22 @@
     {
       "role": "Software Engineer, Full-Stack (Drupal, PHP, JavaScript)",
       "company": "Nerdberry",
-      "location": "Remote",
+      "location": "Amman, Jordan (on-site)",
       "dates": "01/2026 – Present",
       "bullets": [
         "Shipped {{merged}} merged pull requests ({{commits}}+ commits) across {{clientRepos}} production client codebases for Canadian, UK and Jordanian businesses, including Eggstatic, The Backyard Smokehouse, Petra, The Bakers, Papaya Cleaning, Ektifa Academy, Hot HIIT Pilates, AC Brothers and FastLane Mechanics.",
         "Led the greenfield Drupal 11 build for FastLane Mechanics on a component-driven stack: custom Radix / Bootstrap 5 subtheme, Vite asset pipeline and Single Directory Components, built from Figma.",
         "Built client sites end to end as the sole developer (Papaya Cleaning, R&Y Painting, Hot HIIT Pilates, Vision Homes): pixel-accurate from Figma, fully editor-managed content, no hardcoded copy.",
         "Designed WAAD Leads, a reusable Drupal module deployed on multiple sites that forwards Webform submissions to the company CRM by webhook, including career applications with resume uploads; added client- and server-side duplicate protection and isolated CRM failures so they never block a submission.",
-        "Built booking conversion tracking for a 62-location auto-repair network: GTM/GA4 events for completed bookings with shop, service and source attribution, Google Ads conversion import, campaign tagging and a per-location reporting dashboard fed by booking-system notifications.",
+        "Built the booking-analytics platform for Master Mechanic, a 62-location auto-repair network: GTM/GA4 tracking of completed online bookings with shop, service and source attribution, Google Ads conversion import, Tekmetric booking webhooks, and a read-only, PII-free sync from Tekmetric's Redshift warehouse into the CRM that powers a per-location dashboard.",
+        "Built custom CRM modules on a Perfex/CodeIgniter stack: a studio-operations module for Hot HIIT Pilates (class schedules, package rules, multi-day events, branded customer emails) and signed website-to-lead integrations with lead tagging, owner assignment and notifications for Remodifi and Panousis Police Dogs.",
         "Implemented GTM, GA4, Google Ads and Hotjar tracking with structured CTA, UTM and phone-click events; optimised Core Web Vitals (LCP) across 14+ multi-branch pages.",
         "Delivered technical SEO at scale: LocalBusiness JSON-LD, 301 redirects, heading hierarchy, meta rewrites, internal linking and dynamic XML sitemaps across 10+ location pages; fixed an EN/FR duplicate-meta regression on 14 branch pages.",
         "Wrote idempotent Drush deploy scripts and post-update hooks to move per-node content and SEO fixes that config sync cannot carry, with pass/skip/fail logging and safe re-runs.",
         "Migrated production Drupal sites and a CRM from a legacy cPanel server to a Hestia server: DNS cut-over, database and file transfer, SSL and SendGrid deliverability, with minimal downtime.",
         "Started in QA: end-to-end testing and internal QA documentation for multi-branch restaurant sites; works in a full PR workflow with code review, deployment runbooks and verification checklists."
-      ]
+      ],
+      "note": "All client projects were built at Nerdberry; repositories are private to the company and the sites run on company servers."
     }
   ],
   "products": [
@@ -201,8 +215,8 @@
     {
       "name": "Papaya Cleaning",
       "repo": "papaya",
-      "url": "",
-      "shot": "",
+      "url": "https://papayacleaning.com",
+      "shot": "papaya",
       "sector": "Cleaning services",
       "note": "Built from scratch as sole developer on Drupal 11."
     },
@@ -305,18 +319,18 @@
     {
       "name": "Vision Homes",
       "repo": "vision-homes",
-      "url": "",
-      "shot": "",
-      "sector": "Home builder",
-      "note": "Built from scratch as sole developer."
+      "url": "https://visionhomesltd.ca",
+      "shot": "visionhomes",
+      "sector": "Renovation contractor · Mississauga",
+      "note": "Built from scratch as sole developer; site plus client CRM."
     },
     {
       "name": "Trades Connect",
       "repo": "TradeConnect-Website",
-      "url": "",
-      "shot": "",
-      "sector": "Trades marketplace",
-      "note": "Drupal site work."
+      "url": "https://tradesc.ca",
+      "shot": "tradesc",
+      "sector": "Contractor marketplace app · Canada",
+      "note": "Drupal 11 marketing site for the TradesConnect app."
     },
     {
       "name": "Abdelrahman Visuals",
@@ -325,18 +339,83 @@
       "shot": "",
       "sector": "Film production house",
       "note": "Dynamic Drupal build of a cinematic production-house site."
+    },
+    {
+      "name": "Madar Academy",
+      "repo": "madar-academy",
+      "url": "https://madar-academy.co",
+      "shot": "madar",
+      "sector": "Trading education",
+      "note": "Bilingual EN/AR Drupal 11 site: courses, instructors, events and registration forms."
+    },
+    {
+      "name": "Remodifi",
+      "repo": "remodifi",
+      "url": "https://remodifi.ca",
+      "shot": "remodifi",
+      "sector": "Bathroom renovation · GTA",
+      "note": "Sole developer: reusable Drupal 11 starter (13 Paragraph section types, media, SEO) with enquiries sent to its own CRM."
+    },
+    {
+      "name": "Nerdberry",
+      "repo": "NerdBerry-Website",
+      "url": "https://nerdberryinc.com",
+      "shot": "nerdberry",
+      "sector": "Software agency · Next.js",
+      "note": "Service pages, JSON-LD, sitemap and canonical fixes, responsive layouts."
+    },
+    {
+      "name": "Hot HIIT Pilates Studio CRM",
+      "repo": "",
+      "url": "",
+      "shot": "",
+      "sector": "Studio operations CRM",
+      "note": "Custom Perfex/CodeIgniter module: class schedule, packages, multi-day events, branded customer emails."
+    },
+    {
+      "name": "Panousis Police Dogs CRM",
+      "repo": "",
+      "url": "",
+      "shot": "",
+      "sector": "K9 company CRM",
+      "note": "Branded CRM with signed website-to-lead integration, lead tagging, owner assignment and email notifications."
+    },
+    {
+      "name": "Sports United",
+      "repo": "",
+      "url": "",
+      "shot": "",
+      "sector": "Drupal Commerce · in development",
+      "note": "Commerce 3 storefront with a guarded catalog and inventory import from the client's Wix store and CRM."
+    },
+    {
+      "name": "Master Mechanic",
+      "repo": "crm.mastermechanic.ca",
+      "url": "https://mastermechanic.ca",
+      "shot": "",
+      "sector": "Auto-repair network · 62 locations",
+      "note": "Booking analytics: GTM/GA4 attribution, Google Ads conversions, Tekmetric webhooks and a Redshift-fed per-location dashboard."
     }
   ],
   "projects": [
     {
       "name": "Smart IoT Greenhouse: Monitoring, Irrigation and AI Control",
       "context": "Graduation project · Yarmouk University · 2024–2025",
-      "stack": "Python, Flask, ESP8266, Arduino, MQTT, Gemini AI",
+      "stack": "ESP8266, Arduino, MQTT, FastAPI, React, Gemini AI",
       "bullets": [
-        "Team project supervised by Dr. Ra'ed M. Al-Khatib: ESP8266 sensor nodes publish soil moisture and climate readings over MQTT; a Flask dashboard monitors the greenhouse and drives automated irrigation.",
-        "Gemini-based analytics predict soil moisture and recommend optimal watering to cut water use."
+        "Team project supervised by Dr. Ra'ed M. Al-Khatib: ESP8266 sensor nodes publish soil moisture and climate readings over MQTT to a FastAPI backend; a React dashboard shows live sensors and history and controls the irrigation pump.",
+        "Gemini-based analytics predict soil moisture and recommend watering, with a rule-engine fallback and a hardware-free demo mode."
       ],
-      "links": []
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://ferasalmomani.github.io/smart-greenhouse-ai/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/FerasAlmomani/smart-greenhouse-ai"
+        }
+      ]
     },
     {
       "name": "Marina Guardian",
@@ -351,11 +430,21 @@
     {
       "name": "Budgetly: AI-Powered Student Finance Platform",
       "context": "FinTech Rally 2025 · JoPACC Universities Edition",
-      "stack": "React, TypeScript, Open Finance APIs, LLM insights",
+      "stack": "React 19, TypeScript, Vite, Chart.js, Vitest, PWA",
       "bullets": [
-        "Smart finance platform for Jordanian university students: expense tracking, subscription management, account linking through Open Finance-style APIs and AI spending insights; pitched to fintech and banking judges."
+        "Smart finance platform for Jordanian university students, rebuilt as a production-quality PWA: JOD budgeting, subscription detection, simulated Open Finance account linking (banks, e-wallets, CliQ), rule-based insights and optional LLM summaries; bilingual EN/AR with RTL, 22 unit tests, CI/CD to GitHub Pages."
       ],
-      "links": []
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://ferasalmomani.github.io/budgetly/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/FerasAlmomani/budgetly"
+        }
+      ],
+      "shot": "assets/shots/budgetly.webp"
     },
     {
       "name": "Near-Earth Object Orrery",
@@ -385,5 +474,43 @@
     "IEEEXtreme 16.0: 24-hour global programming competition.",
     "SAXEED.ECO & DAAD Sustainability Hackathon 2025.",
     "Certificates: HTML & CSS (Al Hussein Technical University, 2024); Basic Concepts in Cybersecurity (National Cybersecurity Center, Jordan, 2023)."
+  ],
+  "lab": [
+    {
+      "name": "Raddad (ردّاد)",
+      "context": "Venture · in development",
+      "stack": "TypeScript monorepo, WhatsApp webhooks, LLM API, Docker",
+      "desc": "Arabic multichannel AI receptionist for Jordanian clinics, salons, shops and restaurants: sector-aware setup, bookings and orders, human handoff and an owner dashboard."
+    },
+    {
+      "name": "HeroLoop",
+      "context": "Venture · in development",
+      "stack": "Next.js 16, Tailwind v4, shadcn/ui, Supabase, Playwright",
+      "desc": "Library of tested prompts that generate animated landing-page heroes, each with a looping live preview."
+    },
+    {
+      "name": "Darb (درب)",
+      "context": "Venture · research & prototype",
+      "stack": "Node.js, Vite, Docker",
+      "desc": "Arabic operations system for HVAC and maintenance companies, with a Jordan market study and brand."
+    },
+    {
+      "name": "MarginGuard",
+      "context": "Prototype",
+      "stack": "Next.js, Supabase, Vitest",
+      "desc": "Change-order documentation tool that helps remodeling contractors protect their margins."
+    },
+    {
+      "name": "Clinic Demos",
+      "context": "Sales demos",
+      "stack": "Astro 5, WebGL",
+      "desc": "Ten clinic website demos rendered from one typed config template, each with its own visual effect."
+    },
+    {
+      "name": "Mini ERP",
+      "context": "Personal project · 2026",
+      "stack": "CodeIgniter 4 (HMVC), MySQL",
+      "desc": "Modular ERP with accounting, HR, inventory (warehouses, stock movements) and sales, plus a dashboard and global search."
+    }
   ]
 }

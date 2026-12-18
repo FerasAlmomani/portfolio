@@ -17,20 +17,25 @@ const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 // Keep the CV to the strongest items; the portfolio shows everything.
 const products = P.products.filter((p) => ['Trackrim', 'ClipShelf', 'Marasim'].includes(p.name));
 const plink = (p) => (p.url || p.repo) ? ' ' + host(p.url || p.repo) : '';
-const clientNames = P.clients.map((c) => c.name);
+const clientNames = P.clients.filter((c) => c.url).map((c) => c.name);
+const cvSkills = P.skills.filter((g) => g.group !== 'Practice');
+const cvAwards = P.awards.filter((a) => !/^(FinTech Rally|NASA Space Apps Challenge 2024|IEEEXtreme|SAXEED)/.test(a));
+cvAwards.splice(1, 0, 'IEEEXtreme 16.0 (24-hour global programming competition); SAXEED.ECO & DAAD Sustainability Hackathon 2025; NASA Space Apps 2024 participant.');
+const cvProjects = P.projects.filter((p) => !/Orrery/.test(p.name));
+const plinks = (p) => (p.links || []).map((l) => host(l.url)).join(' | ');
 
 /* ---------------- HTML / PDF ---------------- */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const ul = (a) => `<ul>${a.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`;
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${P.name} CV</title>
 <style>
-@page{size:A4;margin:14mm 15mm}
-body{font-family:Calibri,Carlito,Arial,Helvetica,sans-serif;font-size:10.3pt;line-height:1.32;color:#111;margin:0}
+@page{size:A4;margin:12mm 14mm}
+body{font-family:Calibri,Carlito,Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.3;color:#111;margin:0}
 h1{font-size:21pt;margin:0;letter-spacing:.5px}
 .t{font-size:11.5pt;font-weight:600;margin:1px 0 3px}
 .c{font-size:9.6pt;color:#222}
 .c a{color:#111;text-decoration:none}
-h2{font-size:10.8pt;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid #111;margin:10px 0 4px;padding-bottom:1px}
+h2{font-size:10.8pt;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid #111;margin:8px 0 3px;padding-bottom:1px}
 p{margin:0 0 3px}
 ul{margin:2px 0 4px;padding-left:15px}
 li{margin:0 0 1.5px}
@@ -46,23 +51,23 @@ li{margin:0 0 1.5px}
 
 <h2>Professional Summary</h2><p>${esc(P.summary)}</p>
 
-<h2>Technical Skills</h2><div class="sk">${P.skills.map((s) => `<p><b>${esc(s.group)}:</b> ${esc(s.items.join(', '))}</p>`).join('')}</div>
+<h2>Technical Skills</h2><div class="sk">${cvSkills.map((s) => `<p><b>${esc(s.group)}:</b> ${esc(s.items.join(', '))}</p>`).join('')}</div>
 
 <h2>Professional Experience</h2>
 ${P.experience.map((e) => `<div class="r"><span>${esc(e.role)}</span><span>${esc(e.dates)}</span></div>
 <div class="s">${esc(e.company)}, ${esc(e.location)}</div>${ul(e.bullets)}
-<p><b>Client sites:</b> ${esc(clientNames.join(', '))}.</p>`).join('')}
+<p><b>Client sites (company projects, private repositories):</b> ${esc(clientNames.join(', '))}.</p>`).join('')}
 
 <h2>Projects</h2>
 ${products.map((p) => `<div class="r"><span>${esc(p.name)} (${esc(p.kind)})</span><span></span></div><ul><li>${esc(p.desc)}${esc(plink(p))}</li></ul>`).join('')}
-${P.projects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span></div><div class="s">${esc(p.context)} | ${esc(p.stack)}</div>${ul(p.bullets)}`).join('')}
+${cvProjects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span></div><div class="s">${esc(p.context)} | ${esc(p.stack)}${plinks(p) ? ' | ' + esc(plinks(p)) : ''}</div>${ul(p.bullets)}`).join('')}
 
 <h2>Education</h2>
 <div class="r"><span>${esc(P.education.degree)}, ${esc(P.education.school)}</span><span>${esc(P.education.dates)}</span></div>
 <p>${esc(P.education.detail)}</p>
 
-<h2>Leadership</h2>${ul(P.leadership)}
-<h2>Awards and Certifications</h2>${ul(P.awards)}
+<h2>Leadership</h2>${ul(P.leadership.slice(0, 2))}
+<h2>Awards and Certifications</h2>${ul(cvAwards)}
 </body></html>`;
 writeFileSync(OUT + '.html', html);
 
@@ -91,20 +96,20 @@ const kids = [
   para(run(`${host(P.linkedin)} | ${host(P.github)} | ${host(P.website)}`, { size: 19 })),
   heading('Professional Summary'), para(run(P.summary)),
   heading('Technical Skills'),
-  ...P.skills.map((s) => para([run(s.group + ': ', { bold: true }), run(s.items.join(', '))], { after: 20 })),
+  ...cvSkills.map((s) => para([run(s.group + ': ', { bold: true }), run(s.items.join(', '))], { after: 20 })),
   heading('Professional Experience'),
   ...P.experience.flatMap((e) => [
     rowLine(e.role, e.dates), para(run(`${e.company}, ${e.location}`, { italics: true })),
     ...e.bullets.map(bullet),
-    para([run('Client sites: ', { bold: true }), run(clientNames.join(', ') + '.')])
+    para([run('Client sites (company projects, private repositories): ', { bold: true }), run(clientNames.join(', ') + '.')])
   ]),
   heading('Projects'),
   ...products.flatMap((p) => [rowLine(`${p.name} (${p.kind})`), bullet(`${p.desc}${plink(p)}`)]),
-  ...P.projects.flatMap((p) => [rowLine(p.name), para(run(`${p.context} | ${p.stack}`, { italics: true })), ...p.bullets.map(bullet)]),
+  ...cvProjects.flatMap((p) => [rowLine(p.name), para(run(`${p.context} | ${p.stack}${plinks(p) ? ' | ' + plinks(p) : ''}`, { italics: true })), ...p.bullets.map(bullet)]),
   heading('Education'),
   rowLine(`${P.education.degree}, ${P.education.school}`, P.education.dates), para(run(P.education.detail)),
-  heading('Leadership'), ...P.leadership.map(bullet),
-  heading('Awards and Certifications'), ...P.awards.map(bullet)
+  heading('Leadership'), ...P.leadership.slice(0, 2).map(bullet),
+  heading('Awards and Certifications'), ...cvAwards.map(bullet)
 ];
 const doc = new D.Document({
   creator: P.name, title: `${P.name} CV`,

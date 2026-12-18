@@ -31,9 +31,13 @@
   </nav>
   <div class="nav-r">
     <a class="btn sm" href="cv/Feras_Almomani_CV.pdf" target="_blank" rel="noopener">CV ↓</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
   </div>
 </header>
+<nav class="mmenu" id="mmenu" aria-label="Mobile">
+  <a href="#about">About</a><a href="#work">Work</a><a href="#products">Products</a><a href="#experience">Experience</a><a href="#projects">Hackathons</a><a href="#contact">Contact</a>
+  <a class="btn" href="cv/Feras_Almomani_CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+</nav>
 
 <main id="top">
   <!-- HERO -->
@@ -66,7 +70,7 @@
       <h2 class="h2 reveal">I turn designs into <em>fast, editable, measurable</em> products.</h2>
       <p class="reveal" id="summary"></p>
       <ul class="chips reveal">
-        <li>Drupal 11</li><li>PHP</li><li>JavaScript</li><li>Swift</li><li>GTM / GA4</li><li>Technical SEO</li><li>Claude Code</li>
+        <li>Drupal 11</li><li>PHP</li><li>JavaScript</li><li>Swift</li><li>GTM / GA4</li><li>Technical SEO</li><li>Claude Code</li><li>Codex</li><li>Higgsfield</li><li>AI agents &amp; MCP</li>
       </ul>
     </div>
   </section>
@@ -92,7 +96,7 @@
   <!-- GRID of every client -->
   <section class="grid-wrap" id="clients">
     <div class="sec-head"><p class="eyebrow">Every codebase</p><h2 class="h2">All client projects</h2>
-      <p class="muted">Merged pull request counts are pulled live from GitHub. Updated <span id="updated"></span>.</p></div>
+      <p class="muted">Company projects built at Nerdberry. The repositories are private and the sites run on company servers, so these cards link to the live sites. Merged pull request counts are pulled live from GitHub. Updated <span id="updated"></span>.</p></div>
     <div class="grid" id="clientGrid"></div>
   </section>
 
@@ -100,6 +104,8 @@
   <section class="products" id="products">
     <div class="sec-head"><p class="eyebrow">Things I build on my own</p><h2 class="h2">Products &amp; ventures</h2></div>
     <div class="prod-list" id="prodList"></div>
+    <h3 class="sub-h">The lab: ventures &amp; prototypes in progress</h3>
+    <div class="proj-grid" id="labList"></div>
   </section>
 
   <!-- EXPERIENCE -->
