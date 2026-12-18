@@ -1,0 +1,110 @@
+# Feras Almomani
+
+> Full-Stack Software Engineer based in Amman, Jordan. Full-stack software engineer with production experience shipping 570+ merged pull requests across 28 client codebases: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.
+
+## Quick facts
+
+- Role: Software Engineer, Full-Stack (Drupal, PHP, JavaScript) at Nerdberry (01/2026 – Present), Amman, Jordan (on-site)
+- Track record: 570+ merged pull requests, 2,441+ commits, 28 production codebases, 23 live client sites
+- Education: B.Sc. Computer Science, Yarmouk University, Irbid, Jordan (10/2021 – 06/2025)
+- Open to: full-time software engineering roles
+- Contact: ferasalmomani1@gmail.com · https://www.linkedin.com/in/feras-almomani · https://github.com/FerasAlmomani
+- Portfolio: https://ferasalmomani.github.io/portfolio/ · CV (PDF): https://ferasalmomani.github.io/portfolio/cv/Feras_Almomani_CV.pdf
+
+## Experience
+
+### Software Engineer, Full-Stack (Drupal, PHP, JavaScript), Nerdberry (01/2026 – Present, Amman, Jordan (on-site))
+
+- Shipped 570 merged pull requests (2,441+ commits) across 28 production client codebases for Canadian, UK and Jordanian businesses, including Eggstatic, The Backyard Smokehouse, Petra, The Bakers, Papaya Cleaning, Ektifa Academy, Hot HIIT Pilates, AC Brothers and FastLane Mechanics.
+- Led the greenfield Drupal 11 build for FastLane Mechanics on a component-driven stack: custom Radix / Bootstrap 5 subtheme, Vite asset pipeline and Single Directory Components, built from Figma.
+- Built client sites end to end as the sole developer (Papaya Cleaning, R&Y Painting, Hot HIIT Pilates, Vision Homes): pixel-accurate from Figma, fully editor-managed content, no hardcoded copy.
+- Designed WAAD Leads, a reusable Drupal module deployed on multiple sites that forwards Webform submissions to the company CRM by webhook, including career applications with resume uploads; added client- and server-side duplicate protection and isolated CRM failures so they never block a submission.
+- Built the booking-analytics platform for Master Mechanic, a 62-location auto-repair network: GTM/GA4 tracking of completed online bookings with shop, service and source attribution, Google Ads conversion import, Tekmetric booking webhooks, and a read-only, PII-free sync from Tekmetric's Redshift warehouse into the CRM that powers a per-location dashboard.
+- Built custom CRM modules on a Perfex/CodeIgniter stack: a studio-operations module for Hot HIIT Pilates (class schedules, package rules, multi-day events, branded customer emails) and signed website-to-lead integrations with lead tagging, owner assignment and notifications for Remodifi and Panousis Police Dogs.
+- Implemented GTM, GA4, Google Ads and Hotjar tracking with structured CTA, UTM and phone-click events; optimised Core Web Vitals (LCP) across 14+ multi-branch pages.
+- Delivered technical SEO at scale: LocalBusiness JSON-LD, 301 redirects, heading hierarchy, meta rewrites, internal linking and dynamic XML sitemaps across 10+ location pages; fixed an EN/FR duplicate-meta regression on 14 branch pages.
+- Wrote idempotent Drush deploy scripts and post-update hooks to move per-node content and SEO fixes that config sync cannot carry, with pass/skip/fail logging and safe re-runs.
+- Migrated production Drupal sites and a CRM from a legacy cPanel server to a Hestia server: DNS cut-over, database and file transfer, SSL and SendGrid deliverability, with minimal downtime.
+- Started in QA: end-to-end testing and internal QA documentation for multi-branch restaurant sites; works in a full PR workflow with code review, deployment runbooks and verification checklists.
+
+All client projects were built at Nerdberry; repositories are private to the company and the sites run on company servers.
+
+## Products
+
+- **Trackrim** (macOS app · Swift): Menu bar app that turns the four edges of a MacBook trackpad into sliders for volume, brightness, keyboard backlight and video seeking. Universal 2, local-only, no network access. Live: https://trackrim.netlify.app Source: https://github.com/FerasAlmomani/Trackrim
+- **Marasim** (Venture · Digital invitations studio, Business in development): Bilingual (Arabic RTL / English) e-invitations business: marketing site with pricing in JOD and EUR, 12 production invitation templates in two variants each, plus brand, content and SEO plans. Live: https://ferasalmomani.github.io/marasim-invitations/
+- **ClipShelf** (macOS app · Swift, Commercial product · private beta): Local-first clipboard history for Intel and Apple silicon Macs. History encrypted with AES-256-GCM and a Keychain-held key; skips password-manager content.
+- **Local YouTube Viewer** (VS Code extension · Node.js + Swift, Commercial product · private beta): Opens YouTube links from VS Code in a native macOS WebKit player window, working around the editor's missing AAC/VP9/Opus codecs. No dependencies, no telemetry.
+- **Meeting Notes Assistant** (Chrome extension · Manifest V3, Commercial product · private beta): Captures Google Meet captions and produces structured meeting summaries, with on-device AI when available and a rule-based fallback.
+
+## Hackathons and academic projects
+
+- **Smart IoT Greenhouse: Monitoring, Irrigation and AI Control** (Graduation project · Yarmouk University · 2024–2025; ESP8266, Arduino, MQTT, FastAPI, React, Gemini AI): Team project supervised by Dr. Ra'ed M. Al-Khatib: ESP8266 sensor nodes publish soil moisture and climate readings over MQTT to a FastAPI backend; a React dashboard shows live sensors and history and controls the irrigation pump. Gemini-based analytics predict soil moisture and recommend watering, with a rule-engine fallback and a hardware-free demo mode. Live demo: https://ferasalmomani.github.io/smart-greenhouse-ai/ Source: https://github.com/FerasAlmomani/smart-greenhouse-ai
+- **Marina Guardian** (NASA Space Apps Challenge 2023 · Team Space-Bound · Global Nominee (3rd place, Amman); JavaScript, 3D globe, NOAA NERRS data): Built for the "What's Up With This Water?" challenge: an interactive 3D globe where each marked body of water shows water quality, endangered species, how to protect them, responsible-recreation tips and where the water comes from. Selected as a Global Nominee from the Amman event (3rd of 40 teams).
+- **Budgetly: AI-Powered Student Finance Platform** (FinTech Rally 2025 · JoPACC Universities Edition; React 19, TypeScript, Vite, Chart.js, Vitest, PWA): Smart finance platform for Jordanian university students, rebuilt as a production-quality PWA: JOD budgeting, subscription detection, simulated Open Finance account linking (banks, e-wallets, CliQ), rule-based insights and optional LLM summaries; bilingual EN/AR with RTL, 22 unit tests, CI/CD to GitHub Pages. Live app: https://ferasalmomani.github.io/budgetly/ Source: https://github.com/FerasAlmomani/budgetly
+- **Near-Earth Object Orrery** (NASA Space Apps Challenge 2024 · Team BlackArch · Amman; JavaScript, WebGL): Competed in the "Create an Orrery Web App that Displays Near-Earth Objects" challenge.
+
+## Ventures and prototypes in progress
+
+- **Raddad (ردّاد)** (Venture · in development; TypeScript monorepo, WhatsApp webhooks, LLM API, Docker): Arabic multichannel AI receptionist for Jordanian clinics, salons, shops and restaurants: sector-aware setup, bookings and orders, human handoff and an owner dashboard.
+- **HeroLoop** (Venture · in development; Next.js 16, Tailwind v4, shadcn/ui, Supabase, Playwright): Library of tested prompts that generate animated landing-page heroes, each with a looping live preview.
+- **Darb (درب)** (Venture · research & prototype; Node.js, Vite, Docker): Arabic operations system for HVAC and maintenance companies, with a Jordan market study and brand.
+- **MarginGuard** (Prototype; Next.js, Supabase, Vitest): Change-order documentation tool that helps remodeling contractors protect their margins.
+- **Clinic Demos** (Sales demos; Astro 5, WebGL): Ten clinic website demos rendered from one typed config template, each with its own visual effect.
+- **Mini ERP** (Personal project · 2026; CodeIgniter 4 (HMVC), MySQL): Modular ERP with accounting, HR, inventory (warehouses, stock movements) and sales, plus a dashboard and global search.
+
+## Client websites (company projects at Nerdberry; repositories are private)
+
+- Eggstatic (https://eggstatic.ca): Restaurant chain · Canada. Multi-branch EN/FR site: branch layouts, SEO, schema, tracking and LCP work.
+- The Backyard Smokehouse (https://thebackyardsmokehouse.ca): Restaurant chain · Canada. Lead and careers forms to CRM, server migration, ongoing features.
+- Petra Restaurant (https://petrarestaurants.ca): Restaurant · Mississauga. Careers webform end to end, lead integration, SEO.
+- The Bakers (https://thebakers.ca): Bakery · Mississauga. Drupal 11 site build and features.
+- Papaya Cleaning (https://papayacleaning.com): Cleaning services. Built from scratch as sole developer on Drupal 11.
+- Ektifa Academy (https://ektifa.uk): Education · UK. Bilingual Drupal 11 academy site with courses and events.
+- Hot HIIT Pilates (https://hothiitpilates.ca): Fitness studio. Built from scratch as sole developer.
+- AC Brothers (https://acbrothers.ca): Renovation · GTA. Service landing module with embedded PHP CTA form.
+- FastLane Mechanics (https://fastlanemechanics.ca): Auto repair · Mississauga. Led greenfield Drupal 11 build: Radix, Vite, SDC.
+- Hair by Carmelo (https://hairbycarmelo.com): Salon. Drupal 11 features and server migration.
+- Nerdberry (https://nerdberryinc.com): Software agency · Next.js. Service pages, JSON-LD, sitemap and canonical fixes, responsive layouts.
+- R&Y Painting (https://rypainting.ca): Painting contractor · GTA. Built from scratch as sole developer.
+- Trades Connect (https://tradesc.ca): Contractor marketplace app · Canada. Drupal 11 marketing site for the TradesConnect app.
+- Vision Homes (https://visionhomesltd.ca): Renovation contractor · Mississauga. Built from scratch as sole developer; site plus client CRM.
+- Summitra (https://summitra.ca): Roofing. Drupal 11 site work.
+- AboShkal (https://aboshkal.com): Architecture & interiors. Drupal 11 site and CRM work.
+- XYA (https://xyalife.com): Wellness tech. Drupal 11 site work.
+- ARK Trader / Falak Solution (https://falaksolution.com): Fintech. Drupal 11 site work.
+- Zero2Mill (https://zero2mill.com): Venture studio. Drupal 11 main site.
+- Slider Byte (https://sliderbyte.ca): Restaurant. Site work.
+- Abdelrahman Visuals: Film production house. Dynamic Drupal build of a cinematic production-house site.
+- Madar Academy (https://madar-academy.co): Trading education. Bilingual EN/AR Drupal 11 site: courses, instructors, events and registration forms.
+- Remodifi (https://remodifi.ca): Bathroom renovation · GTA. Sole developer: reusable Drupal 11 starter (13 Paragraph section types, media, SEO) with enquiries sent to its own CRM.
+- Hot HIIT Pilates Studio CRM: Studio operations CRM. Custom Perfex/CodeIgniter module: class schedule, packages, multi-day events, branded customer emails.
+- Panousis Police Dogs CRM: K9 company CRM. Branded CRM with signed website-to-lead integration, lead tagging, owner assignment and email notifications.
+- Sports United: Drupal Commerce · in development. Commerce 3 storefront with a guarded catalog and inventory import from the client's Wix store and CRM.
+- Master Mechanic (https://mastermechanic.ca): Auto-repair network · 62 locations. Booking analytics: GTM/GA4 attribution, Google Ads conversions, Tekmetric webhooks and a Redshift-fed per-location dashboard.
+
+## Skills
+
+- Languages: PHP, JavaScript, TypeScript, Swift, Python, Java, SQL, HTML5, CSS3 / SCSS
+- AI-Native Engineering: Claude Code, OpenAI Codex, Google Antigravity, Higgsfield (AI image & video), Agentic workflows & multi-agent orchestration, MCP servers & tool integrations, Prompt engineering, LLM APIs (Anthropic, OpenAI, Gemini), AI-assisted code review & QA
+- Backend & CMS: Drupal 9/10/11 (custom modules, hooks, Webform API, SDC), REST APIs, Webhooks, Node.js, Flask
+- Frontend: Twig, Bootstrap 5, Radix, React, Astro, Vite, Three.js, Responsive UI
+- macOS: Swift, AppKit, SwiftUI, Menu bar apps, Keychain / CryptoKit, Universal 2 builds
+- Data & DevOps: MySQL, MongoDB, Git & PR workflows, Composer, Drush, Config sync, Linux, cPanel / Hestia, DNS, SSL, SendGrid
+- Growth & SEO: GTM, GA4, Google Ads conversions, Hotjar, UTM attribution, Schema.org / JSON-LD, Core Web Vitals, Technical SEO
+- Practice: Code review, QA & E2E testing (Playwright), Agile / Scrum, Technical writing
+
+## Awards
+
+- NASA Space Apps Challenge 2023: Global Nominee, 3rd place of 40 teams at the Amman event (Marina Guardian); "Galactic Problem Solver" certificate.
+- NASA Space Apps Challenge 2024: participant, team BlackArch (Amman).
+- FinTech Rally 2025 (JoPACC, Universities Edition): built and pitched Budgetly.
+- IEEEXtreme 16.0: 24-hour global programming competition.
+- SAXEED.ECO & DAAD Sustainability Hackathon 2025.
+- Certificates: HTML & CSS (Al Hussein Technical University, 2024); Basic Concepts in Cybersecurity (National Cybersecurity Center, Jordan, 2023).
+
+## Leadership
+
+- Elected Computer Science Department Representative, Yarmouk University (student elections 2024 and 2025): represented 500+ CS students and organised technical seminars.
+- Social Media Team Lead, Digital Security Community DSC-YU (2024 – 2025): ran cybersecurity awareness campaigns.
+- IEEE Member and Technical Volunteer, IEEE Yarmouk Student Branch (2022 – 2025): coding workshops and STEM fairs.

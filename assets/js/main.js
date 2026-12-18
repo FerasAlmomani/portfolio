@@ -3,89 +3,49 @@ import * as THREE from 'three';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = matchMedia('(max-width: 760px)').matches;
 const $ = (s, r = document) => r.querySelector(s);
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-
-/* ------------------------------------------------------------------ data */
-const [P, S] = await Promise.all([
+import { prepare, renderAll, host } from './render.js';
+// Data is inlined by scripts/build-site.mjs (no extra requests); fall back to fetch in raw dev checkouts.
+const inline = document.getElementById('site-data');
+const [P0, S0] = inline ? JSON.parse(inline.textContent) : await Promise.all([
   fetch('data/profile.json').then((r) => r.json()),
   fetch('data/stats.json').then((r) => r.json()).catch(() => ({ repos: {} }))
 ]);
-const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => (S[k] ?? '').toLocaleString('en-US'));
-S.liveSites = P.clients.filter((c) => c.url).length;
-
-$('#summary').textContent = fill(P.summary);
-$('#updated').textContent = S.updated || 'recently';
+const ctx = prepare(P0, S0);
+const { P, S, prCount, clients } = ctx;
+// Sections are prerendered into the HTML at build time; only render what is empty.
+const html = renderAll(ctx);
+for (const [id, h] of Object.entries(html)) { const el = document.getElementById(id); if (el && !el.textContent.trim()) el.innerHTML = h; }
 $('#yr').textContent = new Date().getFullYear();
 
-// client grid
-const prCount = (c) => S.repos?.[c.repo] || 0;
-const clients = [...P.clients].sort((a, b) => prCount(b) - prCount(a));
-$('#clientGrid').innerHTML = clients.map((c) => {
-  const n = prCount(c);
-  const tag = c.url ? 'a' : 'div';
-  const attrs = c.url ? `href="${c.url}" target="_blank" rel="noopener"` : '';
-  const shot = c.shot
-    ? `<div class="shot"><img src="assets/shots/${c.shot}.webp" alt="${esc(c.name)} website screenshot" loading="lazy" width="1200" height="750"></div>`
-    : `<div class="shot ph">${esc(c.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 3))}</div>`;
-  return `<${tag} class="card tilt ${c.url ? '' : 'private'}" ${attrs}>
-    ${shot}${n ? `<span class="pr">${n} PRs merged</span>` : ''}
-    <div class="body"><h3>${esc(c.name)}<span class="arrow">${c.url ? '↗' : ''}</span></h3>
-    <div class="sector">${esc(c.sector)}${c.url ? ' · ' + esc(host(c.url)) : ' · private / staging'}</div>
-    <p>${esc(c.note)}</p></div></${tag}>`;
-}).join('');
-
-// products
-const codeArt = {
-  'Local YouTube Viewer': `<span><i>$</i> code --install-extension local-youtube-viewer</span><span><b>›</b> Local YouTube: Open Viewer</span><span><b>›</b> paste link → native WebKit window</span><span><i>✓</i> AAC · VP9 · Opus via macOS</span>`,
-  'Meeting Notes Assistant': `<span><i>manifest_version</i>: 3</span><span><b>›</b> Google Meet captions captured</span><span><b>›</b> summary · decisions · action items</span><span><i>✓</i> on-device AI or rule-based fallback</span>`
-};
-$('#prodList').innerHTML = P.products.map((p) => `
-  <article class="prod reveal">
-    ${p.shot ? `<div class="pv"><img src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy"></div>` : `<div class="pv code">${codeArt[p.name] || ''}</div>`}
-    <div><span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      <div class="links">${p.url ? `<a class="btn sm" href="${p.url}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Live site')} ↗</a>` : ''}
-      ${p.repo ? `<a class="btn sm ghost" href="${p.repo}" target="_blank" rel="noopener">Source on GitHub</a>` : ''}
-      ${p.status ? `<span class="chip">${esc(p.status)}</span>` : ''}</div></div>
-  </article>`).join('');
-
-$('#labList').innerHTML = (P.lab || []).map((p) => `
-  <article class="proj reveal"><span class="ctx">${esc(p.context)}</span><h3>${esc(p.name)}</h3>
-  <div class="stack">${esc(p.stack)}</div><p>${esc(p.desc)}</p></article>`).join('');
-
-// experience
-$('#expList').innerHTML = P.experience.map((e) => `
-  <div class="job reveal"><div class="when"><b>${esc(e.company)}</b>${esc(e.dates)}<br>${esc(e.location)}</div>
-  <div><h3>${esc(e.role)}</h3><ul>${e.bullets.map((b) => `<li>${esc(fill(b))}</li>`).join('')}</ul></div></div>`).join('') +
-  `<div class="job reveal"><div class="when"><b>Yarmouk University</b>${esc(P.education.dates)}</div>
-  <div><h3>${esc(P.education.degree)}</h3><ul><li>${esc(P.education.detail)}</li>${P.leadership.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div></div>`;
-
-// projects
-$('#projList').innerHTML = P.projects.map((p) => `
-  <article class="proj reveal"><span class="ctx">${esc(p.context)}</span><h3>${esc(p.name)}</h3>
-  <div class="stack">${esc(p.stack)}</div>${p.bullets.map((b) => `<p>${esc(b)}</p>`).join('')}${(p.links||[]).length ? `<div class="links" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${p.links.map((l, i) => `<a class="btn sm ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}</article>`).join('');
-
-// skills
-const all = P.skills.flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, '')));
-const half = Math.ceil(all.length / 2);
-const mq = (arr) => { const h = arr.map((s) => `<span>${esc(s)}</span>`).join(''); return h + h; };
-$('#mq1').innerHTML = mq(all.slice(0, half));
-$('#mq2').innerHTML = mq(all.slice(half));
-$('#skillGroups').innerHTML = P.skills.map((g) => `<div class="reveal"><h4>${esc(g.group)}</h4><p>${esc(g.items.join(' · '))}</p></div>`).join('');
-
 // mobile menu
-const burger = $('#burger');
-addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); } });
-burger?.addEventListener('click', () => {
-  const open = document.documentElement.classList.toggle('menu-open');
-  burger.setAttribute('aria-expanded', open);
-});
-document.querySelectorAll('#mmenu a').forEach((a) => a.addEventListener('click', () => { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); }));
+const burger = $('#burger'), mmenu = $('#mmenu'), root = document.documentElement;
+function setMenu(open) {
+  root.classList.toggle('menu-open', open);
+  burger?.setAttribute('aria-expanded', String(open));
+  burger?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (mmenu) mmenu.inert = !open;
+  window.__lenis?.[open ? 'stop' : 'start']();
+}
+burger?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger?.focus(); } });
+mmenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+// highlight the section in view in both menus
+const navLinks = [...document.querySelectorAll('#menu a, #mmenu .mm-list a')];
+const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (!en.isIntersecting) return;
+  navLinks.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['about', 'work', 'products', 'experience', 'projects', 'contact'].forEach((id) => { const el = document.getElementById(id); el && spy.observe(el); });
 
 /* ------------------------------------------------------------------ three.js */
+// let the prerendered page paint first; build the WebGL scene when the main thread is idle
+await new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1200 }) : setTimeout(r, 120)));
 const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-const DPR = Math.min(devicePixelRatio, isMobile ? 1.5 : 2);
+const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+const DPR = Math.min(devicePixelRatio, isMobile || lowEnd ? 1.5 : 2);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: DPR < 2, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -94,7 +54,7 @@ const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 20
 camera.position.set(0, 0, 14);
 
 // Particles that morph: sphere -> torus knot -> wave field -> galaxy
-const COUNT = isMobile ? 7000 : 16000;
+const COUNT = isMobile ? 6000 : lowEnd ? 10000 : 16000;
 const shapes = [new Float32Array(COUNT * 3), new Float32Array(COUNT * 3), new Float32Array(COUNT * 3), new Float32Array(COUNT * 3)];
 const rnd = new Float32Array(COUNT);
 for (let i = 0; i < COUNT; i++) {
@@ -159,9 +119,7 @@ const N = helixItems.length, STEP = (Math.PI * 2) / 7, DY = isMobile ? 1.0 : 1.1
 const PW = isMobile ? 3.3 : 4.2, PH = PW * 0.625;
 const planeGeo = new THREE.PlaneGeometry(PW, PH, 1, 1);
 const planes = helixItems.map((c, i) => {
-  const tex = loader.load(`assets/shots/${c.shot}.webp`);
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  const mat = new THREE.MeshBasicMaterial({ color: 0x111118, transparent: true, opacity: 0, side: THREE.DoubleSide });
   const m = new THREE.Mesh(planeGeo, mat);
   const a = i * STEP;
   m.position.set(Math.sin(a) * RAD, -i * DY, Math.cos(a) * RAD);
@@ -171,6 +129,17 @@ const planes = helixItems.map((c, i) => {
   m.add(frame); m.userData.frame = frame;
   helix.add(m); return m;
 });
+
+// screenshots load only when the work section gets close, not on first paint
+let texLoaded = false;
+function loadTextures() {
+  if (texLoaded) return; texLoaded = true;
+  planes.forEach((m, i) => loader.load(`assets/shots/${helixItems[i].shot}.webp`, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    m.material.map = tex; m.material.color.set(0xffffff); m.material.needsUpdate = true;
+  }));
+}
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { loadTextures(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe($('#work'));
 
 /* ------------------------------------------------------------------ scroll state */
 const work = $('#work');
@@ -190,7 +159,7 @@ setCard(0);
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mouse = new THREE.Vector2(), mouseT = new THREE.Vector2();
-addEventListener('pointermove', (e) => { mouseT.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); });
+addEventListener('pointermove', (e) => { mouseT.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
 
 let morph = 0, helixT = 0, vis = 0;
 const clock = new THREE.Clock();
@@ -238,16 +207,20 @@ function frame() {
   camera.position.z = isMobile ? 12.5 : 13.5;
   camera.lookAt(isMobile ? 0 : 1.2, 0, 0);
   renderer.render(scene, camera);
+  if (document.hidden) { looping = false; return; }
   requestAnimationFrame(frame);
 }
+let looping = true;
 requestAnimationFrame(frame);
-addEventListener('resize', () => {
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !looping) { looping = true; requestAnimationFrame(frame); } });
+canvas.classList.add('on');
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 120); });
+function resize() {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
-});
+}
 
 /* ------------------------------------------------------------------ GSAP + Lenis */
-document.documentElement.classList.add('loaded');
 const { gsap, ScrollTrigger, Lenis } = window;
 if (!gsap || reduce) {
   document.documentElement.classList.add('no-motion');
@@ -255,7 +228,7 @@ if (!gsap || reduce) {
 } else {
   gsap.registerPlugin(ScrollTrigger);
   if (Lenis) {
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -263,12 +236,6 @@ if (!gsap || reduce) {
     }));
   }
 
-  // hero split letters
-  document.querySelectorAll('.split').forEach((el) => {
-    el.innerHTML = [...el.textContent].map((ch) => `<span class="char">${ch}</span>`).join('');
-  });
-  gsap.from('.mega .char', { yPercent: 115, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: 0.035, delay: 0.25 });
-  gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.7 });
   gsap.to('.hero .mega', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // generic reveals

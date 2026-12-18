@@ -4,8 +4,11 @@
   "type": "module",
   "scripts": {
     "stats": "node scripts/update-stats.mjs",
-    "cv": "node cv/build.mjs",
-    "update": "node scripts/update-stats.mjs && node cv/build.mjs"
+    "site": "node scripts/build-site.mjs",
+    "cv": "node cv/build.mjs && node scripts/build-site.mjs",
+    "update": "node scripts/update-stats.mjs && node cv/build.mjs && node scripts/build-site.mjs"
   },
-  "devDependencies": { "docx": "^9.0.0" }
+  "devDependencies": {
+    "docx": "^9.0.0"
+  }
 }

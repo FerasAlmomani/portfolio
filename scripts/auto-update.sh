@@ -14,7 +14,8 @@ LOG="$HOME/Library/Logs/feras-portfolio-update.log"
     git checkout -q -- data/stats.json; echo "no changes"; exit 0
   fi
   node cv/build.mjs
-  git add data/ cv/ assets/
+  node scripts/build-site.mjs
+  git add data/ cv/ assets/ index.html sitemap.xml robots.txt llms.txt
   if git diff --cached --quiet; then
     echo "no changes"
   else

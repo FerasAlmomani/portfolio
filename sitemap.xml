@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ferasalmomani.github.io/portfolio/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://ferasalmomani.github.io/portfolio/assets/img/feras.webp</image:loc></image:image>
+    <image:image><image:loc>https://ferasalmomani.github.io/portfolio/assets/img/og.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://ferasalmomani.github.io/portfolio/cv/Feras_Almomani_CV.pdf</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ferasalmomani.github.io/portfolio/llms.txt</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority></url>
+</urlset>
