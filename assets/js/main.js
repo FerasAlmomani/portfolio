@@ -44,8 +44,9 @@ $('#prodList').innerHTML = P.products.map((p) => `
   <article class="prod reveal">
     ${p.shot ? `<div class="pv"><img src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy"></div>` : `<div class="pv code">${codeArt[p.name] || ''}</div>`}
     <div><span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      <div class="links">${p.url ? `<a class="btn sm" href="${p.url}" target="_blank" rel="noopener">Website ↗</a>` : ''}
-      <a class="btn sm ghost" href="${p.repo}" target="_blank" rel="noopener">Source on GitHub</a></div></div>
+      <div class="links">${p.url ? `<a class="btn sm" href="${p.url}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Live site')} ↗</a>` : ''}
+      ${p.repo ? `<a class="btn sm ghost" href="${p.repo}" target="_blank" rel="noopener">Source on GitHub</a>` : ''}
+      ${p.status ? `<span class="chip">${esc(p.status)}</span>` : ''}</div></div>
   </article>`).join('');
 
 // experience
@@ -58,7 +59,7 @@ $('#expList').innerHTML = P.experience.map((e) => `
 // projects
 $('#projList').innerHTML = P.projects.map((p) => `
   <article class="proj reveal"><span class="ctx">${esc(p.context)}</span><h3>${esc(p.name)}</h3>
-  <div class="stack">${esc(p.stack)}</div>${p.bullets.map((b) => `<p>${esc(b)}</p>`).join('')}</article>`).join('');
+  <div class="stack">${esc(p.stack)}</div>${p.bullets.map((b) => `<p>${esc(b)}</p>`).join('')}${(p.links||[]).length ? `<div class="links" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${p.links.map((l, i) => `<a class="btn sm ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}</article>`).join('');
 
 // skills
 const all = P.skills.flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, '')));
@@ -67,6 +68,14 @@ const mq = (arr) => { const h = arr.map((s) => `<span>${esc(s)}</span>`).join(''
 $('#mq1').innerHTML = mq(all.slice(0, half));
 $('#mq2').innerHTML = mq(all.slice(half));
 $('#skillGroups').innerHTML = P.skills.map((g) => `<div class="reveal"><h4>${esc(g.group)}</h4><p>${esc(g.items.join(' · '))}</p></div>`).join('');
+
+// mobile menu
+const burger = $('#burger');
+burger?.addEventListener('click', () => {
+  const open = document.documentElement.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => { document.documentElement.classList.remove('menu-open'); burger?.setAttribute('aria-expanded', 'false'); }));
 
 /* ------------------------------------------------------------------ three.js */
 const canvas = $('#gl');
@@ -141,8 +150,8 @@ scene.add(points);
 const helixItems = clients.filter((c) => c.shot && c.url);
 const helix = new THREE.Group(); scene.add(helix);
 const loader = new THREE.TextureLoader();
-const N = helixItems.length, STEP = (Math.PI * 2) / 7, DY = 1.15, RAD = 6;
-const PW = 4.2, PH = PW * 0.625;
+const N = helixItems.length, STEP = (Math.PI * 2) / 7, DY = isMobile ? 1.0 : 1.15, RAD = isMobile ? 3.6 : 6;
+const PW = isMobile ? 3.3 : 4.2, PH = PW * 0.625;
 const planeGeo = new THREE.PlaneGeometry(PW, PH, 1, 1);
 const planes = helixItems.map((c, i) => {
   const tex = loader.load(`assets/shots/${c.shot}.webp`);
@@ -209,7 +218,7 @@ function frame() {
   helix.visible = vis > 0.01;
   if (helix.visible) {
     helix.rotation.y = -helixT * STEP + mouse.x * 0.15;
-    helix.position.y = helixT * DY;
+    helix.position.y = helixT * DY + (isMobile ? 1.6 : 0);
     helix.position.x = isMobile ? 0 : 2.6;
     planes.forEach((m, i) => {
       const dist = Math.abs(i - helixT);
@@ -221,7 +230,7 @@ function frame() {
   }
   camera.position.x += ((isMobile ? 0 : 0) + mouse.x * 0.6 - camera.position.x) * 0.05;
   camera.position.y += (-mouse.y * 0.4 - camera.position.y) * 0.05;
-  camera.position.z = isMobile ? 16 : 13.5;
+  camera.position.z = isMobile ? 12.5 : 13.5;
   camera.lookAt(isMobile ? 0 : 1.2, 0, 0);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -278,7 +287,7 @@ if (!gsap || reduce) {
   // marquees
   gsap.to('#mq1', { xPercent: -50, ease: 'none', duration: 40, repeat: -1 });
   gsap.fromTo('#mq2', { xPercent: -50 }, { xPercent: 0, ease: 'none', duration: 46, repeat: -1 });
-  gsap.to('.marquee', { x: () => -120, ease: 'none', scrollTrigger: { trigger: '.skills', scrub: true } });
+  gsap.to('.marquee', { x: () => (isMobile ? -40 : -120), ease: 'none', scrollTrigger: { trigger: '.skills', scrub: true } });
 
   // magnetic tilt
   if (!isMobile) {

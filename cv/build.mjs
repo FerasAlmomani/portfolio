@@ -15,7 +15,8 @@ const OUT = path.join(root, 'cv', 'Feras_Almomani_CV');
 const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 // Keep the CV to the strongest items; the portfolio shows everything.
-const products = P.products.slice(0, 2);
+const products = P.products.filter((p) => ['Trackrim', 'ClipShelf', 'Marasim'].includes(p.name));
+const plink = (p) => (p.url || p.repo) ? ' ' + host(p.url || p.repo) : '';
 const clientNames = P.clients.map((c) => c.name);
 
 /* ---------------- HTML / PDF ---------------- */
@@ -53,7 +54,7 @@ ${P.experience.map((e) => `<div class="r"><span>${esc(e.role)}</span><span>${esc
 <p><b>Client sites:</b> ${esc(clientNames.join(', '))}.</p>`).join('')}
 
 <h2>Projects</h2>
-${products.map((p) => `<div class="r"><span>${esc(p.name)} (${esc(p.kind)})</span><span></span></div><ul><li>${esc(p.desc)} ${p.repo ? esc(host(p.repo)) : ''}</li></ul>`).join('')}
+${products.map((p) => `<div class="r"><span>${esc(p.name)} (${esc(p.kind)})</span><span></span></div><ul><li>${esc(p.desc)}${esc(plink(p))}</li></ul>`).join('')}
 ${P.projects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span></div><div class="s">${esc(p.context)} | ${esc(p.stack)}</div>${ul(p.bullets)}`).join('')}
 
 <h2>Education</h2>
@@ -98,7 +99,7 @@ const kids = [
     para([run('Client sites: ', { bold: true }), run(clientNames.join(', ') + '.')])
   ]),
   heading('Projects'),
-  ...products.flatMap((p) => [rowLine(`${p.name} (${p.kind})`), bullet(`${p.desc} ${host(p.repo)}`)]),
+  ...products.flatMap((p) => [rowLine(`${p.name} (${p.kind})`), bullet(`${p.desc}${plink(p)}`)]),
   ...P.projects.flatMap((p) => [rowLine(p.name), para(run(`${p.context} | ${p.stack}`, { italics: true })), ...p.bullets.map(bullet)]),
   heading('Education'),
   rowLine(`${P.education.degree}, ${P.education.school}`, P.education.dates), para(run(P.education.detail)),

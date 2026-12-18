@@ -9,17 +9,94 @@
   "github": "https://github.com/FerasAlmomani",
   "website": "https://ferasalmomani.github.io/portfolio/",
   "summary": "Full-stack software engineer with production experience shipping {{merged}}+ merged pull requests across {{clientRepos}} client codebases: custom Drupal 11 and PHP modules, CRM and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. Strong CS fundamentals and daily, disciplined use of AI-assisted development (Claude Code, Codex).",
-
   "skills": [
-    { "group": "Languages", "items": ["PHP", "JavaScript", "TypeScript", "Swift", "Python", "Java", "SQL", "HTML5", "CSS3 / SCSS"] },
-    { "group": "Backend & CMS", "items": ["Drupal 9/10/11 (custom modules, hooks, Webform API, SDC)", "REST APIs", "Webhooks", "Node.js", "Flask"] },
-    { "group": "Frontend", "items": ["Twig", "Bootstrap 5", "Radix", "React", "Astro", "Vite", "Three.js", "Responsive UI"] },
-    { "group": "macOS", "items": ["Swift", "AppKit", "SwiftUI", "Menu bar apps", "Keychain / CryptoKit", "Universal 2 builds"] },
-    { "group": "Data & DevOps", "items": ["MySQL", "MongoDB", "Git & PR workflows", "Composer", "Drush", "Config sync", "Linux", "cPanel / Hestia", "DNS, SSL, SendGrid"] },
-    { "group": "Growth & SEO", "items": ["GTM", "GA4", "Google Ads conversions", "Hotjar", "UTM attribution", "Schema.org / JSON-LD", "Core Web Vitals", "Technical SEO"] },
-    { "group": "AI & Practice", "items": ["Claude Code", "OpenAI Codex", "LLM API integration", "Code review", "QA & E2E testing", "Agile / Scrum"] }
+    {
+      "group": "Languages",
+      "items": [
+        "PHP",
+        "JavaScript",
+        "TypeScript",
+        "Swift",
+        "Python",
+        "Java",
+        "SQL",
+        "HTML5",
+        "CSS3 / SCSS"
+      ]
+    },
+    {
+      "group": "Backend & CMS",
+      "items": [
+        "Drupal 9/10/11 (custom modules, hooks, Webform API, SDC)",
+        "REST APIs",
+        "Webhooks",
+        "Node.js",
+        "Flask"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "Twig",
+        "Bootstrap 5",
+        "Radix",
+        "React",
+        "Astro",
+        "Vite",
+        "Three.js",
+        "Responsive UI"
+      ]
+    },
+    {
+      "group": "macOS",
+      "items": [
+        "Swift",
+        "AppKit",
+        "SwiftUI",
+        "Menu bar apps",
+        "Keychain / CryptoKit",
+        "Universal 2 builds"
+      ]
+    },
+    {
+      "group": "Data & DevOps",
+      "items": [
+        "MySQL",
+        "MongoDB",
+        "Git & PR workflows",
+        "Composer",
+        "Drush",
+        "Config sync",
+        "Linux",
+        "cPanel / Hestia",
+        "DNS, SSL, SendGrid"
+      ]
+    },
+    {
+      "group": "Growth & SEO",
+      "items": [
+        "GTM",
+        "GA4",
+        "Google Ads conversions",
+        "Hotjar",
+        "UTM attribution",
+        "Schema.org / JSON-LD",
+        "Core Web Vitals",
+        "Technical SEO"
+      ]
+    },
+    {
+      "group": "AI & Practice",
+      "items": [
+        "Claude Code",
+        "OpenAI Codex",
+        "LLM API integration",
+        "Code review",
+        "QA & E2E testing",
+        "Agile / Scrum"
+      ]
+    }
   ],
-
   "experience": [
     {
       "role": "Software Engineer, Full-Stack (Drupal, PHP, JavaScript)",
@@ -40,22 +117,33 @@
       ]
     }
   ],
-
   "products": [
     {
       "name": "Trackrim",
       "kind": "macOS app · Swift",
       "desc": "Menu bar app that turns the four edges of a MacBook trackpad into sliders for volume, brightness, keyboard backlight and video seeking. Universal 2, local-only, no network access.",
       "url": "https://trackrim.netlify.app",
+      "urlLabel": "Website",
       "repo": "https://github.com/FerasAlmomani/Trackrim",
       "shot": "assets/shots/trackrim.webp"
+    },
+    {
+      "name": "Marasim",
+      "kind": "Venture · Digital invitations studio",
+      "desc": "Bilingual (Arabic RTL / English) e-invitations business: marketing site with pricing in JOD and EUR, 12 production invitation templates in two variants each, plus brand, content and SEO plans.",
+      "url": "https://ferasalmomani.github.io/marasim-invitations/",
+      "urlLabel": "Live site",
+      "repo": "",
+      "status": "Business in development",
+      "shot": "assets/shots/marasim.webp"
     },
     {
       "name": "ClipShelf",
       "kind": "macOS app · Swift",
       "desc": "Local-first clipboard history for Intel and Apple silicon Macs. History encrypted with AES-256-GCM and a Keychain-held key; skips password-manager content.",
       "url": "",
-      "repo": "https://github.com/FerasAlmomani/ClipShelf",
+      "repo": "",
+      "status": "Commercial product · private beta",
       "shot": "assets/shots/clipshelf.webp"
     },
     {
@@ -63,7 +151,8 @@
       "kind": "VS Code extension · Node.js + Swift",
       "desc": "Opens YouTube links from VS Code in a native macOS WebKit player window, working around the editor's missing AAC/VP9/Opus codecs. No dependencies, no telemetry.",
       "url": "",
-      "repo": "https://github.com/FerasAlmomani/local-youtube-viewer",
+      "repo": "",
+      "status": "Commercial product · private beta",
       "shot": ""
     },
     {
@@ -71,78 +160,228 @@
       "kind": "Chrome extension · Manifest V3",
       "desc": "Captures Google Meet captions and produces structured meeting summaries, with on-device AI when available and a rule-based fallback.",
       "url": "",
-      "repo": "https://github.com/FerasAlmomani/meeting-notes-assistant",
+      "repo": "",
+      "status": "Commercial product · private beta",
       "shot": ""
     }
   ],
-
   "clients": [
-    { "name": "Eggstatic", "repo": "Eggstatic-Website", "url": "https://eggstatic.ca", "shot": "eggstatic", "sector": "Restaurant chain · Canada", "note": "Multi-branch EN/FR site: branch layouts, SEO, schema, tracking and LCP work." },
-    { "name": "The Backyard Smokehouse", "repo": "thebackyardsmokehouse.ca", "url": "https://thebackyardsmokehouse.ca", "shot": "smokehouse", "sector": "Restaurant chain · Canada", "note": "Lead and careers forms to CRM, server migration, ongoing features." },
-    { "name": "Petra Restaurant", "repo": "Petra-Website", "url": "https://petrarestaurants.ca", "shot": "petra", "sector": "Restaurant · Mississauga", "note": "Careers webform end to end, lead integration, SEO." },
-    { "name": "The Bakers", "repo": "thebakers", "url": "https://thebakers.ca", "shot": "thebakers", "sector": "Bakery · Mississauga", "note": "Drupal 11 site build and features." },
-    { "name": "Papaya Cleaning", "repo": "papaya", "url": "", "shot": "", "sector": "Cleaning services", "note": "Built from scratch as sole developer on Drupal 11." },
-    { "name": "Ektifa Academy", "repo": "ektifa.uk", "url": "https://ektifa.uk", "shot": "ektifa", "sector": "Education · UK", "note": "Bilingual Drupal 11 academy site with courses and events." },
-    { "name": "Hot HIIT Pilates", "repo": "hot-hiit-pilates", "url": "https://hothiitpilates.ca", "shot": "hothiit", "sector": "Fitness studio", "note": "Built from scratch as sole developer." },
-    { "name": "AC Brothers", "repo": "acbrothers.ca", "url": "https://acbrothers.ca", "shot": "acbrothers", "sector": "Renovation · GTA", "note": "Service landing module with embedded PHP CTA form." },
-    { "name": "FastLane Mechanics", "repo": "fastlanemechanics.ca", "url": "https://fastlanemechanics.ca", "shot": "fastlane", "sector": "Auto repair · Mississauga", "note": "Led greenfield Drupal 11 build: Radix, Vite, SDC." },
-    { "name": "Hair by Carmelo", "repo": "hairbycarmelo.com", "url": "https://hairbycarmelo.com", "shot": "carmelo", "sector": "Salon", "note": "Drupal 11 features and server migration." },
-    { "name": "R&Y Painting", "repo": "ry-website", "url": "https://rypainting.ca", "shot": "rypainting", "sector": "Painting contractor · GTA", "note": "Built from scratch as sole developer." },
-    { "name": "Summitra", "repo": "summitra.ca", "url": "https://summitra.ca", "shot": "summitra", "sector": "Roofing", "note": "Drupal 11 site work." },
-    { "name": "XYA", "repo": "xyalife.com", "url": "https://xyalife.com", "shot": "xya", "sector": "Wellness tech", "note": "Drupal 11 site work." },
-    { "name": "AboShkal", "repo": "aboshkal", "url": "https://aboshkal.com", "shot": "aboshkal", "sector": "Architecture & interiors", "note": "Drupal 11 site and CRM work." },
-    { "name": "ARK Trader / Falak Solution", "repo": "falak-solution", "url": "https://falaksolution.com", "shot": "arktrader", "sector": "Fintech", "note": "Drupal 11 site work." },
-    { "name": "Zero2Mill", "repo": "zero2mill.com", "url": "https://zero2mill.com", "shot": "zero2mill", "sector": "Venture studio", "note": "Drupal 11 main site." },
-    { "name": "Slider Byte", "repo": "sliderbyte.ca", "url": "https://sliderbyte.ca", "shot": "sliderbyte", "sector": "Restaurant", "note": "Site work." },
-    { "name": "Vision Homes", "repo": "vision-homes", "url": "", "shot": "", "sector": "Home builder", "note": "Built from scratch as sole developer." },
-    { "name": "Trades Connect", "repo": "TradeConnect-Website", "url": "", "shot": "", "sector": "Trades marketplace", "note": "Drupal site work." },
-    { "name": "Abdelrahman Visuals", "repo": "abdelrahman-visuals", "url": "", "shot": "", "sector": "Film production house", "note": "Dynamic Drupal build of a cinematic production-house site." }
+    {
+      "name": "Eggstatic",
+      "repo": "Eggstatic-Website",
+      "url": "https://eggstatic.ca",
+      "shot": "eggstatic",
+      "sector": "Restaurant chain · Canada",
+      "note": "Multi-branch EN/FR site: branch layouts, SEO, schema, tracking and LCP work."
+    },
+    {
+      "name": "The Backyard Smokehouse",
+      "repo": "thebackyardsmokehouse.ca",
+      "url": "https://thebackyardsmokehouse.ca",
+      "shot": "smokehouse",
+      "sector": "Restaurant chain · Canada",
+      "note": "Lead and careers forms to CRM, server migration, ongoing features."
+    },
+    {
+      "name": "Petra Restaurant",
+      "repo": "Petra-Website",
+      "url": "https://petrarestaurants.ca",
+      "shot": "petra",
+      "sector": "Restaurant · Mississauga",
+      "note": "Careers webform end to end, lead integration, SEO."
+    },
+    {
+      "name": "The Bakers",
+      "repo": "thebakers",
+      "url": "https://thebakers.ca",
+      "shot": "thebakers",
+      "sector": "Bakery · Mississauga",
+      "note": "Drupal 11 site build and features."
+    },
+    {
+      "name": "Papaya Cleaning",
+      "repo": "papaya",
+      "url": "",
+      "shot": "",
+      "sector": "Cleaning services",
+      "note": "Built from scratch as sole developer on Drupal 11."
+    },
+    {
+      "name": "Ektifa Academy",
+      "repo": "ektifa.uk",
+      "url": "https://ektifa.uk",
+      "shot": "ektifa",
+      "sector": "Education · UK",
+      "note": "Bilingual Drupal 11 academy site with courses and events."
+    },
+    {
+      "name": "Hot HIIT Pilates",
+      "repo": "hot-hiit-pilates",
+      "url": "https://hothiitpilates.ca",
+      "shot": "hothiit",
+      "sector": "Fitness studio",
+      "note": "Built from scratch as sole developer."
+    },
+    {
+      "name": "AC Brothers",
+      "repo": "acbrothers.ca",
+      "url": "https://acbrothers.ca",
+      "shot": "acbrothers",
+      "sector": "Renovation · GTA",
+      "note": "Service landing module with embedded PHP CTA form."
+    },
+    {
+      "name": "FastLane Mechanics",
+      "repo": "fastlanemechanics.ca",
+      "url": "https://fastlanemechanics.ca",
+      "shot": "fastlane",
+      "sector": "Auto repair · Mississauga",
+      "note": "Led greenfield Drupal 11 build: Radix, Vite, SDC."
+    },
+    {
+      "name": "Hair by Carmelo",
+      "repo": "hairbycarmelo.com",
+      "url": "https://hairbycarmelo.com",
+      "shot": "carmelo",
+      "sector": "Salon",
+      "note": "Drupal 11 features and server migration."
+    },
+    {
+      "name": "R&Y Painting",
+      "repo": "ry-website",
+      "url": "https://rypainting.ca",
+      "shot": "rypainting",
+      "sector": "Painting contractor · GTA",
+      "note": "Built from scratch as sole developer."
+    },
+    {
+      "name": "Summitra",
+      "repo": "summitra.ca",
+      "url": "https://summitra.ca",
+      "shot": "summitra",
+      "sector": "Roofing",
+      "note": "Drupal 11 site work."
+    },
+    {
+      "name": "XYA",
+      "repo": "xyalife.com",
+      "url": "https://xyalife.com",
+      "shot": "xya",
+      "sector": "Wellness tech",
+      "note": "Drupal 11 site work."
+    },
+    {
+      "name": "AboShkal",
+      "repo": "aboshkal",
+      "url": "https://aboshkal.com",
+      "shot": "aboshkal",
+      "sector": "Architecture & interiors",
+      "note": "Drupal 11 site and CRM work."
+    },
+    {
+      "name": "ARK Trader / Falak Solution",
+      "repo": "falak-solution",
+      "url": "https://falaksolution.com",
+      "shot": "arktrader",
+      "sector": "Fintech",
+      "note": "Drupal 11 site work."
+    },
+    {
+      "name": "Zero2Mill",
+      "repo": "zero2mill.com",
+      "url": "https://zero2mill.com",
+      "shot": "zero2mill",
+      "sector": "Venture studio",
+      "note": "Drupal 11 main site."
+    },
+    {
+      "name": "Slider Byte",
+      "repo": "sliderbyte.ca",
+      "url": "https://sliderbyte.ca",
+      "shot": "sliderbyte",
+      "sector": "Restaurant",
+      "note": "Site work."
+    },
+    {
+      "name": "Vision Homes",
+      "repo": "vision-homes",
+      "url": "",
+      "shot": "",
+      "sector": "Home builder",
+      "note": "Built from scratch as sole developer."
+    },
+    {
+      "name": "Trades Connect",
+      "repo": "TradeConnect-Website",
+      "url": "",
+      "shot": "",
+      "sector": "Trades marketplace",
+      "note": "Drupal site work."
+    },
+    {
+      "name": "Abdelrahman Visuals",
+      "repo": "abdelrahman-visuals",
+      "url": "",
+      "shot": "",
+      "sector": "Film production house",
+      "note": "Dynamic Drupal build of a cinematic production-house site."
+    }
   ],
-
   "projects": [
     {
       "name": "Smart IoT Greenhouse: Monitoring, Irrigation and AI Control",
-      "context": "Graduation project · Team lead · 2024–2025",
-      "stack": "Python, Flask, Node.js, React, MongoDB, IoT sensors, machine learning",
+      "context": "Graduation project · Yarmouk University · 2024–2025",
+      "stack": "Python, Flask, ESP8266, Arduino, MQTT, Gemini AI",
       "bullets": [
-        "Led a team of 4: defined the architecture, split ownership and delivered on schedule.",
-        "Real-time sensor network (temperature, humidity, CO2, soil moisture), React dashboard for remote monitoring and automated irrigation, and an ML decision engine behind a Flask/Node.js REST API with MongoDB."
-      ]
+        "Team project supervised by Dr. Ra'ed M. Al-Khatib: ESP8266 sensor nodes publish soil moisture and climate readings over MQTT; a Flask dashboard monitors the greenhouse and drives automated irrigation.",
+        "Gemini-based analytics predict soil moisture and recommend optimal watering to cut water use."
+      ],
+      "links": []
+    },
+    {
+      "name": "Marina Guardian",
+      "context": "NASA Space Apps Challenge 2023 · Team Space-Bound · Global Nominee (3rd place, Amman)",
+      "stack": "JavaScript, 3D globe, NOAA NERRS data",
+      "bullets": [
+        "Built for the \"What's Up With This Water?\" challenge: an interactive 3D globe where each marked body of water shows water quality, endangered species, how to protect them, responsible-recreation tips and where the water comes from.",
+        "Selected as a Global Nominee from the Amman event (3rd of 40 teams)."
+      ],
+      "links": []
     },
     {
       "name": "Budgetly: AI-Powered Student Finance Platform",
-      "context": "FinTech Rally Hackathon · 2025",
-      "stack": "JavaScript, React, LLM APIs",
+      "context": "FinTech Rally 2025 · JoPACC Universities Edition",
+      "stack": "React, TypeScript, Open Finance APIs, LLM insights",
       "bullets": [
-        "Co-built a full-stack platform for expense tracking, subscription management and bank-account linking, with LLM-generated spending insights; pitched the working product to industry judges."
-      ]
+        "Smart finance platform for Jordanian university students: expense tracking, subscription management, account linking through Open Finance-style APIs and AI spending insights; pitched to fintech and banking judges."
+      ],
+      "links": []
     },
     {
-      "name": "Interactive 3D Orrery",
-      "context": "NASA Space Apps Challenge · 3rd place of 40 teams · 2023",
+      "name": "Near-Earth Object Orrery",
+      "context": "NASA Space Apps Challenge 2024 · Team BlackArch · Amman",
       "stack": "JavaScript, WebGL",
       "bullets": [
-        "Real-time solar-system visualisation from NASA Keplerian orbital data with physics-based planetary motion in the browser."
-      ]
+        "Competed in the \"Create an Orrery Web App that Displays Near-Earth Objects\" challenge."
+      ],
+      "links": []
     }
   ],
-
   "education": {
     "degree": "B.Sc. Computer Science",
     "school": "Yarmouk University, Irbid, Jordan",
     "dates": "10/2021 – 06/2025",
     "detail": "GPA 79/100 (Very Good). Coursework: Data Structures & Algorithms, OOP, Operating Systems, Databases, Networks, Software Engineering, Web Development."
   },
-
   "leadership": [
     "Computer Science Department Representative, Yarmouk University (05/2024 – 06/2025): elected by 500+ students; organised workshops and technical seminars.",
     "Social Media Team Lead, Digital Security Community DSC-YU (2024 – 2025): ran cybersecurity awareness campaigns.",
     "IEEE Member and Technical Volunteer, IEEE Yarmouk Student Branch (2022 – 2025): coding workshops and STEM fairs."
   ],
-
   "awards": [
-    "NASA Space Apps Amman 2023: 3rd place of 40 teams.",
-    "FinTech Rally Hackathon 2025: built and pitched Budgetly.",
+    "NASA Space Apps Challenge 2023: Global Nominee, 3rd place of 40 teams at the Amman event (Marina Guardian); \"Galactic Problem Solver\" certificate.",
+    "NASA Space Apps Challenge 2024: participant, team BlackArch (Amman).",
+    "FinTech Rally 2025 (JoPACC, Universities Edition): built and pitched Budgetly.",
     "IEEEXtreme 16.0: 24-hour global programming competition.",
     "SAXEED.ECO & DAAD Sustainability Hackathon 2025.",
     "Certificates: HTML & CSS (Al Hussein Technical University, 2024); Basic Concepts in Cybersecurity (National Cybersecurity Center, Jordan, 2023)."
