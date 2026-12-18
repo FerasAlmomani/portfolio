@@ -53,9 +53,9 @@ const ld = {
       sameAs: [P.github, P.linkedin],
       worksFor: { '@type': 'Organization', name: 'Nerdberry', url: 'https://nerdberryinc.com' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Yarmouk University', address: 'Irbid, Jordan', url: 'https://www.yu.edu.jo' },
-      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: P.education.degree, recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Yarmouk University' } },
       hasOccupation: { '@type': 'Occupation', name: P.title, occupationLocation: { '@type': 'City', name: 'Amman, Jordan' }, skills: skills.join(', ') },
       award: P.awards,
+      hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: P.education.degree, recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Yarmouk University' } }, ...(P.credentials || []).map((c) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: c.name, url: c.url, dateCreated: c.date, recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Al Hussein Technical University' } }))],
       knowsAbout: skills,
       knowsLanguage: ['Arabic', 'English']
     },

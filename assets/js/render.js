@@ -63,6 +63,8 @@ export function renderAll(ctx) {
 
   out.awardList = P.awards.map((a) => { const i = a.indexOf(':'); if (i < 0) return `<li class="reveal"><b>${esc(a.replace(/\.$/, ''))}</b></li>`; return `<li class="reveal"><b>${esc(a.slice(0, i))}</b><span>${esc(a.slice(i + 1).trim())}</span></li>`; }).join('');
 
+  out.awardList += (P.credentials || []).map((c) => `<li class="reveal"><b>${esc(c.name)} · ${esc(c.issuer)}</b><span>Issued ${esc(c.date)} · <a href="${c.url}" target="_blank" rel="noopener">Verify credential ↗</a></span></li>`).join('');
+
   const all = P.skills.flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, '')));
   const half = Math.ceil(all.length / 2);
   const mq = (arr) => { const h = arr.map((s) => `<span>${esc(s)}</span>`).join(''); return h + h; };

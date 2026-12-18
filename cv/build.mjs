@@ -20,6 +20,8 @@ const plink = (p) => (p.url || p.repo) ? ' ' + host(p.url || p.repo) : '';
 const clientNames = P.clients.filter((c) => c.url).map((c) => c.name);
 const cvSkills = P.skills.filter((g) => g.group !== 'Practice');
 const cvAwards = P.awards.filter((a) => !/^(FinTech Rally|NASA Space Apps Challenge 2024|IEEEXtreme|SAXEED|Bridging Cultural|IEEE Computer Society SYP|Events attended:)/.test(a));
+const cvShort = { 'NASA Space Apps Challenge 2023': 'NASA Space Apps Challenge 2023: Global Nominee, 3rd of 40 teams in Amman (Marina Guardian); certificates from NASA and HTU.', 'Certificates': 'Certificates: HTUx (HTU) HTML, CSS and Basic Concepts, 2024; NVIDIA DLI Transformer-Based NLP, 2025; Cybersecurity Basics (NCSC Jordan, 2023).' };
+for (let i = 0; i < cvAwards.length; i++) { const k = Object.keys(cvShort).find((p) => cvAwards[i].startsWith(p)); if (k) cvAwards[i] = cvShort[k]; }
 cvAwards.splice(1, 0, 'IEEEXtreme 16.0 and 17.0; SAXEED.ECO & DAAD Sustainability Hackathon 2025; NASA Space Apps 2024; INJAZ × MIT wearable-tech workshop 2025 (certificate).');
 const cvProjects = P.projects.filter((p) => !/Orrery/.test(p.name));
 const plinks = (p) => (p.links || []).map((l) => host(l.url)).join(' | ');
