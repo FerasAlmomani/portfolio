@@ -27,4 +27,9 @@ LOG="$HOME/Library/Logs/feras-portfolio-update.log"
   if [ -d ../profile/.git ] && ! git -C ../profile diff --quiet; then
     git -C ../profile commit -qam "chore: update stats ($(date +%F))" && git -C ../profile push -q && echo "profile updated"
   fi
+  # keep the root site's llms.txt (ferasalmomani.github.io/llms.txt) in step
+  if [ -d ../root-site/.git ] && ! cmp -s llms.txt ../root-site/llms.txt; then
+    cp llms.txt ../root-site/llms.txt
+    git -C ../root-site commit -qam "chore: refresh llms.txt ($(date +%F))" && git -C ../root-site push -q && echo "root site updated"
+  fi
 } >> "$LOG" 2>&1
