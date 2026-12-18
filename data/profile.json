@@ -144,7 +144,7 @@
     {
       "name": "Marasim",
       "kind": "Venture · Digital invitations studio",
-      "desc": "Arabic-first digital invitations studio from Amman: six hand-designed templates driven by one data engine, a live editor with shareable links, per-client invitations with countdown, Hijri date, map and WhatsApp RSVP, and 9:16 video invitations rendered from the same data.",
+      "desc": "Arabic-first digital invitations studio: six templates on one data engine, a live editor with share links, per-client invitations with countdown, Hijri date, map and WhatsApp RSVP, and 9:16 video invitations.",
       "url": "https://ferasalmomani.github.io/marasim-invitations/",
       "urlLabel": "Live site",
       "repo": "",
@@ -415,6 +415,9 @@
           "label": "Source",
           "url": "https://github.com/FerasAlmomani/smart-greenhouse-ai"
         }
+      ],
+      "cvBullets": [
+        "ESP8266 sensor nodes stream soil and climate data over MQTT to a FastAPI backend and React dashboard that controls irrigation; Gemini-based watering recommendations with a rule-engine fallback."
       ]
     },
     {
@@ -441,6 +444,29 @@
       ]
     },
     {
+      "name": "Lisan: Tongue-Controlled Assistive Controller",
+      "context": "INJAZ × MIT wearable-tech workshop · Amman · 2025",
+      "stack": "ESP32, NimBLE HID, capacitive sensing, Web Bluetooth, JavaScript",
+      "bullets": [
+        "Co-built at the INJAZ × MIT workshop: a 3D-printed mouthpiece with four tongue-activated pads wired to an ESP32 that pairs as a Bluetooth mouse and keyboard; played and won a chess.com game using only the mouth.",
+        "Published an open-source rebuild: auto-calibrating touch firmware with a gesture engine, plus a web companion app with live visualisation, calibration and a hardware-free simulator; CI-built and Lighthouse 99–100 on mobile."
+      ],
+      "cvBullets": [
+        "Co-built a tongue-controlled BLE mouse/keyboard (3D-printed mouthpiece, four touch pads, ESP32) and won a chess.com game with it; open-source rebuild with firmware, web companion app and simulator."
+      ],
+      "links": [
+        {
+          "label": "Project site",
+          "url": "https://ferasalmomani.github.io/lisan/"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/FerasAlmomani/lisan"
+        }
+      ],
+      "shot": "assets/shots/lisan.webp"
+    },
+    {
       "name": "Budgetly: AI-Powered Student Finance Platform",
       "context": "FinTech Rally 2025 · JoPACC Universities Edition",
       "stack": "React 19, TypeScript, Vite, Chart.js, Vitest, PWA",
@@ -457,7 +483,10 @@
           "url": "https://github.com/FerasAlmomani/budgetly"
         }
       ],
-      "shot": "assets/shots/budgetly.webp"
+      "shot": "assets/shots/budgetly.webp",
+      "cvBullets": [
+        "Student-finance PWA for Jordan: JOD budgets, subscription detection, simulated Open Finance linking, rule-based and LLM insights; EN/AR with RTL, 22 unit tests, CI/CD."
+      ]
     },
     {
       "name": "Near-Earth Object Orrery",
@@ -477,7 +506,7 @@
   },
   "leadership": [
     "Elected Computer Science Department Representative, Yarmouk University student council (elected 2024; term extended by the university through 2025): represented 500+ CS students and organised technical seminars.",
-    "Social Media Team Lead, Digital Security Community DSC-YU (2024 – 2025): ran cybersecurity awareness campaigns.",
+    "Social Media Team Lead, DSC-YU security community (2024 – 2025): cybersecurity awareness campaigns.",
     "IEEE Member and Technical Volunteer, IEEE Yarmouk Student Branch (2022 – 2025), including the IEEE Computer Society chapter technical team (2023): coding workshops and STEM fairs."
   ],
   "awards": [
