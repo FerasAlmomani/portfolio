@@ -33,7 +33,7 @@ export function renderAll(ctx) {
       : `<div class="shot ph">${esc(c.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 3))}</div>`;
     return `<${tag} class="card tilt ${c.url ? '' : 'private'}" ${attrs}>
     ${shot}${n ? `<span class="pr">${n} PRs merged</span>` : ''}
-    <div class="body"><h3>${esc(c.name)}<span class="arrow">${c.url ? '↗' : ''}</span></h3>
+    <div class="body"><div class="co">Company project · Nerdberry</div><h3>${esc(c.name)}<span class="arrow">${c.url ? '↗' : ''}</span></h3>
     <div class="sector">${esc(c.sector)}${c.url ? ' · ' + esc(host(c.url)) : ' · private / staging'}</div>
     <p>${esc(c.note)}</p></div></${tag}>`;
   }).join('');

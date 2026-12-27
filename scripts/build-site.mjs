@@ -88,10 +88,10 @@ const ld = {
       })
     },
     {
-      '@type': 'ItemList', '@id': SITE + '#client-work', name: 'Client websites built and maintained by Feras Almomani at Nerdberry',
+      '@type': 'ItemList', '@id': SITE + '#client-work', name: 'Nerdberry client websites worked on by Feras Almomani as an employee',
       itemListElement: P.clients.filter((c) => c.url).map((c, i) => ({
         '@type': 'ListItem', position: i + 1,
-        item: { '@type': 'WebSite', name: c.name, url: c.url, description: c.note, contributor: person }
+        item: { '@type': 'WebSite', name: c.name, url: c.url, description: c.note, contributor: person, creator: { '@type': 'Organization', name: 'Nerdberry', url: 'https://nerdberryinc.com' } }
       }))
     }
   ]
@@ -167,7 +167,7 @@ for (const p of P.products) md.push(`- **${p.name}** (${p.kind}${p.status ? ', '
 md.push('', '## Hackathons and academic projects', '');
 for (const p of P.projects) md.push(`- **${p.name}** (${p.context}; ${p.stack}): ${p.bullets.join(' ')}${(p.links || []).map((l) => ` ${l.label}: ${l.url}`).join('')}`);
 if (P.lab?.length) { md.push('', '## Ventures and prototypes in progress', ''); for (const p of P.lab) md.push(`- **${p.name}** (${p.context}; ${p.stack}): ${p.desc}`); }
-md.push('', '## Client websites (company projects at Nerdberry; repositories are private)', '');
+md.push('', '## Client websites (company work as a Nerdberry employee, not freelance or personal; repositories are private)', '');
 for (const c of ctx.clients) md.push(`- ${c.name}${c.url ? ` (${c.url})` : ''}: ${c.sector}. ${c.note}`);
 md.push('', '## Skills', '', ...P.skills.map((g) => `- ${g.group}: ${g.items.join(', ')}`));
 md.push('', '## Awards', '', ...P.awards.map((a) => `- ${a}`));

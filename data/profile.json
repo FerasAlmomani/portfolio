@@ -8,7 +8,7 @@
   "linkedin": "https://www.linkedin.com/in/feras-almomani",
   "github": "https://github.com/FerasAlmomani",
   "website": "https://ferasalmomani.github.io/portfolio/",
-  "summary": "Full-stack software engineer with production experience shipping {{merged}}+ merged pull requests across {{clientRepos}} client codebases: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.",
+  "summary": "Full-stack software engineer with production experience shipping {{merged}}+ merged pull requests across {{clientRepos}} client codebases at Nerdberry: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.",
   "skills": [
     {
       "group": "Languages",
@@ -128,7 +128,7 @@
         "Migrated production Drupal sites and a CRM from a legacy cPanel server to a Hestia server: DNS cut-over, database and file transfer, SSL and SendGrid deliverability, with minimal downtime.",
         "Started in QA: end-to-end testing and internal QA documentation for multi-branch restaurant sites; works in a full PR workflow with code review, deployment runbooks and verification checklists."
       ],
-      "note": "All client projects were built at Nerdberry; repositories are private to the company and the sites run on company servers."
+      "note": "All client projects are company work done for Nerdberry as an employee, not freelance; repositories are private to the company and the sites run on company servers."
     }
   ],
   "products": [

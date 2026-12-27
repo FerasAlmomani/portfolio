@@ -1,6 +1,6 @@
 # Feras Almomani
 
-> Full-Stack Software Engineer based in Amman, Jordan. Full-stack software engineer with production experience shipping 650+ merged pull requests across 29 client codebases: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.
+> Full-Stack Software Engineer based in Amman, Jordan. Full-stack software engineer with production experience shipping 650+ merged pull requests across 29 client codebases at Nerdberry: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.
 
 ## Quick facts
 
@@ -27,7 +27,7 @@
 - Migrated production Drupal sites and a CRM from a legacy cPanel server to a Hestia server: DNS cut-over, database and file transfer, SSL and SendGrid deliverability, with minimal downtime.
 - Started in QA: end-to-end testing and internal QA documentation for multi-branch restaurant sites; works in a full PR workflow with code review, deployment runbooks and verification checklists.
 
-All client projects were built at Nerdberry; repositories are private to the company and the sites run on company servers.
+All client projects are company work done for Nerdberry as an employee, not freelance; repositories are private to the company and the sites run on company servers.
 
 ## Products
 
@@ -54,7 +54,7 @@ All client projects were built at Nerdberry; repositories are private to the com
 - **Clinic Demos** (Sales demos; Astro 5, WebGL): Ten clinic website demos rendered from one typed config template, each with its own visual effect.
 - **Mini ERP** (Personal project · 2026; CodeIgniter 4 (HMVC), MySQL): Modular ERP with accounting, HR, inventory (warehouses, stock movements) and sales, plus a dashboard and global search.
 
-## Client websites (company projects at Nerdberry; repositories are private)
+## Client websites (company work as a Nerdberry employee, not freelance or personal; repositories are private)
 
 - Eggstatic (https://eggstatic.ca): Restaurant chain · Canada. Multi-branch EN/FR site: branch layouts, SEO, schema, tracking and LCP work.
 - The Backyard Smokehouse (https://thebackyardsmokehouse.ca): Restaurant chain · Canada. Lead and careers forms to CRM, server migration, ongoing features.

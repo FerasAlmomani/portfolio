@@ -166,7 +166,7 @@ function setCard(i) {
   const c = helixItems[i], n = prCount(c);
   card.idx.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
   card.name.textContent = c.name;
-  card.meta.textContent = c.sector + (n ? ` · ${n} PRs merged` : '');
+  card.meta.textContent = 'Company project at Nerdberry · ' + c.sector + (n ? ` · ${n} PRs merged` : '');
   card.note.textContent = c.note;
   card.link.href = c.url; card.link.textContent = 'Visit ' + host(c.url) + ' ↗';
   if (window.gsap && !reduce) window.gsap.fromTo('#workCard', { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });

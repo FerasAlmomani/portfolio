@@ -59,7 +59,7 @@ li{margin:0 0 1.5px}
 <h2>Professional Experience</h2>
 ${P.experience.map((e) => `<div class="r"><span>${esc(e.role)}</span><span>${esc(e.dates)}</span></div>
 <div class="s">${esc(e.company)}, ${esc(e.location)}</div>${ul(e.bullets)}
-<p><b>Client sites (company projects, private repositories):</b> ${esc(clientNames.join(', '))}.</p>`).join('')}
+<p><b>Nerdberry client projects (company work as an employee, not freelance; private repositories):</b> ${esc(clientNames.join(', '))}.</p>`).join('')}
 
 <h2>Projects</h2>
 ${products.map((p) => `<div class="r"><span>${esc(p.name)} (${esc(p.kind)})</span><span></span></div><ul><li>${esc(p.desc)}${esc(plink(p))}</li></ul>`).join('')}
@@ -108,7 +108,7 @@ const kids = [
   ...P.experience.flatMap((e) => [
     rowLine(e.role, e.dates), para(run(`${e.company}, ${e.location}`, { italics: true })),
     ...e.bullets.map(bullet),
-    para([run('Client sites (company projects, private repositories): ', { bold: true }), run(clientNames.join(', ') + '.')])
+    para([run('Nerdberry client projects (company work as an employee, not freelance; private repositories): ', { bold: true }), run(clientNames.join(', ') + '.')])
   ]),
   heading('Projects'),
   ...products.flatMap((p) => [rowLine(`${p.name} (${p.kind})`), bullet(`${p.desc}${plink(p)}`)]),
