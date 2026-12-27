@@ -45,7 +45,7 @@ if (lb) {
   lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
   document.querySelectorAll('.ev-more').forEach((m) => m.addEventListener('click', () => m.closest('.ev').querySelectorAll('.ev-ph')[4]?.click()));
 }
-matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setMenu(false));
+matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
 // highlight the section in view in both menus
 const navLinks = [...document.querySelectorAll('#menu a, #mmenu .mm-list a')];
@@ -177,29 +177,49 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mouse = new THREE.Vector2(), mouseT = new THREE.Vector2();
 addEventListener('pointermove', (e) => { mouseT.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
 
+// Fit the active screenshot into the free space between the heading and the card.
+const pin = $('.work-pin'), wHead = $('.work-head'), wCard = $('#workCard'), wBar = $('.work-progress');
+const camZ = isMobile ? 12.5 : 13.5, planeDist = camZ - RAD, halfTan = Math.tan((camera.fov * Math.PI) / 360);
+const fit = { x: 0, y: 0, s: 1, look: 0 }, slot = { x: 0, y: 0, s: 1, look: 0 };
+function measureSlot() {
+  const o = pin.getBoundingClientRect(), h = wHead.getBoundingClientRect(), c = wCard.getBoundingClientRect(), b = wBar.getBoundingClientRect();
+  const stacked = c.width > innerWidth * 0.6;
+  const x0 = stacked ? 0 : c.right + 16, x1 = innerWidth - (stacked ? 0 : 16);
+  const y0 = h.bottom - o.top + 12, y1 = (stacked ? c.top : b.top) - o.top - 12;
+  const px = innerHeight / (2 * planeDist * halfTan); // pixels per world unit at the active plane
+  slot.look = stacked ? 0 : 1.2;
+  slot.x = ((x0 + x1) / 2 - innerWidth / 2) / px + slot.look * (planeDist / camZ);
+  slot.y = -((y0 + y1) / 2 - innerHeight / 2) / px;
+  slot.s = Math.max(0.3, Math.min(1, ((x1 - x0) * 0.92) / (PW * px), (y1 - y0) / (PH * px)));
+}
+measureSlot(); Object.assign(fit, slot);
+document.fonts?.ready.then(measureSlot);
+new ResizeObserver(measureSlot).observe(wCard);
+
 let morph = 0, helixT = 0, vis = 0;
 const clock = new THREE.Clock();
 function frame() {
-  const t = clock.getElapsedTime();
+  const dt = Math.min(clock.getDelta(), 0.25), t = clock.elapsedTime;
+  const ease = (rate) => 1 - Math.exp(-dt * rate); // same speed at any frame rate
   const docMax = document.documentElement.scrollHeight - innerHeight;
   const g = clamp(scrollY / docMax);
 
   // work section progress & visibility
   const r = work.getBoundingClientRect();
   const wp = clamp(-r.top / (r.height - innerHeight));
-  const enter = clamp(1 - r.top / innerHeight), exit = clamp(r.bottom / innerHeight);
+  const enter = clamp(1 - r.top / (innerHeight * 0.5)), exit = clamp((r.bottom / innerHeight - 0.7) / 0.3); // gone before neighbouring text arrives
   const vTarget = Math.min(enter, exit) ** 1.5;
-  vis += (vTarget - vis) * 0.12;
-  helixT += (wp * (N - 1) - helixT) * 0.09;
+  vis = Math.min(vTarget, vis + (vTarget - vis) * ease(10)); // fade in softly, never linger over the next section
+  helixT += (wp * (N - 1) - helixT) * ease(6);
   card.bar.style.width = (wp * 100).toFixed(1) + '%';
   setCard(Math.round(clamp(wp * (N - 1), 0, N - 1)));
 
   // particle morph keyed to page progress
   const mTarget = reduce ? 0 : g * 3.2;
-  morph += (mTarget - morph) * 0.05;
+  morph += (mTarget - morph) * ease(3);
   pMat.uniforms.uMorph.value = morph;
   pMat.uniforms.uTime.value = t;
-  pMat.uniforms.uOpacity.value = (1 - vis * 0.75) * (0.5 + 0.5 * clamp(1 - scrollY / innerHeight) + 0.3 * clamp((g - 0.9) * 10));
+  pMat.uniforms.uOpacity.value = (1 - vis * 0.75) * (0.2 + (isMobile || innerHeight < 560 ? 0.3 : 0.7) * clamp(1 - scrollY / innerHeight)); // faint behind body text
   mouse.lerp(mouseT, 0.05);
   points.rotation.y = t * 0.05 + mouse.x * 0.4 + g * 2.0;
   points.rotation.x = mouse.y * 0.25 + (morph > 1.6 && morph < 2.6 ? 0.25 : 0);
@@ -208,20 +228,21 @@ function frame() {
   helix.visible = vis > 0.01;
   if (helix.visible) {
     helix.rotation.y = -helixT * STEP + mouse.x * 0.15;
-    helix.position.y = helixT * DY + (isMobile ? 1.6 : 0);
-    helix.position.x = isMobile ? 0 : 2.6;
+    helix.position.y = helixT * DY + fit.y;
+    helix.position.x = fit.x;
+    for (const k in fit) fit[k] += (slot[k] - fit[k]) * ease(8);
     planes.forEach((m, i) => {
       const dist = Math.abs(i - helixT);
       const front = clamp(1 - dist / 3.2);
       m.material.opacity = vis * (0.12 + front * 0.88);
       m.userData.frame.material.opacity = vis * clamp(1 - dist) * 0.9;
-      const s = 0.82 + clamp(1 - dist) * 0.18; m.scale.setScalar(s);
+      const s = 0.82 + clamp(1 - dist) * 0.18; m.scale.setScalar(s * fit.s);
     });
   }
-  camera.position.x += ((isMobile ? 0 : 0) + mouse.x * 0.6 - camera.position.x) * 0.05;
+  camera.position.x += (mouse.x * 0.6 - camera.position.x) * 0.05;
   camera.position.y += (-mouse.y * 0.4 - camera.position.y) * 0.05;
-  camera.position.z = isMobile ? 12.5 : 13.5;
-  camera.lookAt(isMobile ? 0 : 1.2, 0, 0);
+  camera.position.z = camZ;
+  camera.lookAt(fit.look, 0, 0);
   renderer.render(scene, camera);
   if (document.hidden) { looping = false; return; }
   requestAnimationFrame(frame);
@@ -234,6 +255,7 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(res
 function resize() {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  measureSlot();
 }
 
 /* ------------------------------------------------------------------ GSAP + Lenis */
