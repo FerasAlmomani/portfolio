@@ -401,6 +401,7 @@
     {
       "name": "Smart IoT Greenhouse: Monitoring, Irrigation and AI Control",
       "context": "Graduation project · Yarmouk University · 2024–2025",
+      "shot": "assets/shots/greenhouse.webp",
       "stack": "ESP8266, Arduino, MQTT, FastAPI, React, Gemini AI",
       "bullets": [
         "Team project supervised by Dr. Ra'ed M. Al-Khatib: ESP8266 sensor nodes publish soil moisture and climate readings over MQTT to a FastAPI backend; a React dashboard shows live sensors and history and controls the irrigation pump.",

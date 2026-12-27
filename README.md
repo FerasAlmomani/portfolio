@@ -27,7 +27,7 @@ data/stats.json     ← generated: merged PRs, commits, PRs per client repo (fro
 
 ### Keeping it current automatically
 
-`scripts/launchd/com.feras.portfolio-update.plist` runs `auto-update.sh` every evening at 21:00 on my Mac. It uses the local `gh` login, so private client contribution counts stay accurate without storing any token in the repo. New merged PRs and new client repos appear in the stats, the CV and the site on the next run.
+`scripts/launchd/com.feras.portfolio-update.plist` runs `auto-update.sh` at login and at 13:00 and 21:00 on my Mac, from a separate clone in `~/.career-kit` (macOS blocks background jobs from reading the Desktop folder). It uses the local `gh` login, so private client contribution counts stay accurate without storing any token in the repo. New merged PRs and new client repos appear in the stats, the CV and the site on the next run.
 
 To add a new job, project or client, edit `data/profile.json`. Placeholders such as `{{merged}}` and `{{commits}}` are filled from the live stats.
 

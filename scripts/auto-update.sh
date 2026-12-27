@@ -7,7 +7,11 @@ cd "$(dirname "$0")/.."
 LOG="$HOME/Library/Logs/feras-portfolio-update.log"
 {
   echo "---- $(date '+%F %T')"
+  # right after wake or login the network may not be up yet
+  for i in {1..20}; do curl -sfo /dev/null --max-time 5 https://api.github.com && break; sleep 15; done
   git pull --rebase --autostash -q || true
+  for d in ../profile ../root-site; do [ -d "$d/.git" ] && git -C "$d" pull --rebase --autostash -q || true; done
+  [ -d node_modules ] || npm ci --silent
   node scripts/update-stats.mjs
   # stats.json carries a date stamp; only rebuild when the numbers or profile changed
   if git diff --quiet -I'"updated"' -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ] && [ "${FORCE:-0}" != 1 ]; then

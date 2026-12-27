@@ -1,6 +1,7 @@
 // Builds the ATS-friendly CV (HTML -> PDF via headless Chrome, plus DOCX)
 // from data/profile.json + data/stats.json. Run: npm run cv
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -73,7 +74,11 @@ ${cvProjects.map((p) => `<div class="r"><span>${esc(p.name)}</span><span></span>
 </body></html>`;
 writeFileSync(OUT + '.html', html);
 
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// Prefer Playwright's headless shell; fall back to an installed Chrome.
+const pw = path.join(homedir(), 'Library/Caches/ms-playwright');
+const shells = (existsSync(pw) ? readdirSync(pw) : []).filter((d) => d.startsWith('chromium_headless_shell-')).sort().reverse()
+  .flatMap((d) => readdirSync(path.join(pw, d)).map((s) => path.join(pw, d, s, 'chrome-headless-shell'))).filter(existsSync);
+const chrome = process.env.CHROME || shells[0] || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 execFileSync(chrome, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${OUT}.pdf`, 'file://' + OUT + '.html'], { stdio: 'ignore' });
 
 /* ---------------- DOCX ---------------- */
