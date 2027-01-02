@@ -5,7 +5,7 @@
 ## Quick facts
 
 - Role: Software Engineer, Full-Stack (Drupal, PHP, JavaScript) at Nerdberry (01/2026 – Present), Amman, Jordan (on-site)
-- Track record: 776+ merged pull requests, 3,456+ commits, 34 production codebases
+- Track record: 776+ merged pull requests, 3,461+ commits, 34 production codebases
 - Education: B.Sc. Computer Science, Yarmouk University, Irbid, Jordan (10/2021 – 06/2025)
 - Open to: full-time software engineering roles
 - Contact: ferasalmomani1@gmail.com · https://www.linkedin.com/in/feras-almomani · https://github.com/FerasAlmomani
@@ -15,7 +15,7 @@
 
 ### Software Engineer, Full-Stack (Drupal, PHP, JavaScript), Nerdberry (01/2026 – Present, Amman, Jordan (on-site))
 
-- Shipped 776 merged pull requests (3,456+ commits) across 34 production codebases for Canadian, UK and Jordanian businesses.
+- Shipped 776 merged pull requests (3,461+ commits) across 34 production codebases for Canadian, UK and Jordanian businesses.
 - Led a greenfield Drupal 11 build on a component-driven stack: custom Radix / Bootstrap 5 subtheme, Vite asset pipeline and Single Directory Components, built from Figma.
 - Built production sites end to end as the sole developer: pixel-accurate from Figma, fully editor-managed content, no hardcoded copy.
 - Designed a reusable Drupal module that forwards Webform submissions to a CRM by webhook, including career applications with resume uploads; added client- and server-side duplicate protection and isolated CRM failures so they never block a submission.
