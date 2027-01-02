@@ -4,15 +4,15 @@
 
 [![Portfolio preview](assets/img/og.jpg)](https://ferasalmomani.github.io/portfolio/)
 
-A scroll-driven 3D portfolio: a WebGL particle field that morphs between shapes as you scroll, a pinned helix gallery of live client sites, and GSAP / Lenis motion throughout. It is a static site with no build step, served by GitHub Pages.
+A scroll-driven 3D portfolio: a WebGL particle field that morphs between shapes as you scroll, a pinned helix gallery of my projects, and GSAP / Lenis motion throughout. It is a static site with no build step, served by GitHub Pages.
 
 ## How it works
 
 One data file drives both the website and the CV.
 
 ```
-data/profile.json   ← everything about me: summary, skills, experience, clients, projects
-data/stats.json     ← generated: merged PRs, commits, PRs per client repo (from GitHub)
+data/profile.json   ← everything about me: summary, skills, experience, projects
+data/stats.json     ← generated: merged PRs and commits (from GitHub)
         │
         ├── index.html + assets/js/main.js   → the website (Three.js + GSAP, renders from the JSON)
         └── cv/build.mjs                     → cv/Feras_Almomani_CV.pdf + .docx (ATS-friendly, single column)
@@ -27,9 +27,9 @@ data/stats.json     ← generated: merged PRs, commits, PRs per client repo (fro
 
 ### Keeping it current automatically
 
-`scripts/launchd/com.feras.portfolio-update.plist` runs `auto-update.sh` at login and at 13:00 and 21:00 on my Mac, from a separate clone in `~/.career-kit` (macOS blocks background jobs from reading the Desktop folder). It uses the local `gh` login, so private client contribution counts stay accurate without storing any token in the repo. New merged PRs and new client repos appear in the stats, the CV and the site on the next run.
+`scripts/launchd/com.feras.portfolio-update.plist` runs `auto-update.sh` at login and at 13:00 and 21:00 on my Mac, from a separate clone in `~/.career-kit` (macOS blocks background jobs from reading the Desktop folder). It uses the local `gh` login, so private contribution counts stay accurate without storing any token in the repo. New merged PRs appear in the stats, the CV and the site on the next run.
 
-To add a new job, project or client, edit `data/profile.json`. Placeholders such as `{{merged}}` and `{{commits}}` are filled from the live stats.
+To add a new job or project, edit `data/profile.json`. Placeholders such as `{{merged}}` and `{{commits}}` are filled from the live stats.
 
 ## Stack
 
@@ -41,4 +41,4 @@ Three.js (custom GLSL point shader), GSAP + ScrollTrigger, Lenis, vanilla JS mod
 python3 -m http.server 8765   # then open http://localhost:8765
 ```
 
-© Feras Almomani. Client screenshots belong to their respective owners and are shown as work samples.
+© Feras Almomani.

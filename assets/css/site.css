@@ -297,3 +297,7 @@ footer{margin-top:90px;color:var(--muted);font-size:13px}
   .work-pin{padding:68px var(--pad) 14px}.work-head .h2{font-size:24px;margin:4px 0 8px}
   .work-card{padding:12px 16px;max-width:340px;margin-bottom:10px}.work-card h3{font-size:19px;margin:2px 0}.work-card .meta{margin-bottom:4px}.work-card p{font-size:13px;line-height:1.45}.work-card .btn{margin-top:8px}
 }
+
+/* shorter scroll when the 3D gallery has only a few items */
+.work.few{height:300vh}
+@media (max-width:760px){.work.few{height:330vh}}

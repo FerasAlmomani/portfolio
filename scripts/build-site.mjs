@@ -5,11 +5,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { siteProfile } from './company.mjs';
 import { prepare, renderAll, renderEvents } from '../assets/js/render.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
-const P = JSON.parse(read('data/profile.json'));
+const { P, copy } = siteProfile();
 let S = {};
 try { S = JSON.parse(read('data/stats.json')); } catch {}
 const ctx = prepare(P, S);
@@ -22,7 +23,12 @@ const num = (k) => (ctx.S[k] ?? 0).toLocaleString('en-US');
 let html = read('index.html');
 let E = [];
 try { E = JSON.parse(read('data/events.json')); } catch {}
-const out = { ...renderAll(ctx), eventGrid: renderEvents(E) };
+html = html.replace(/<!--CLIENTS-->[\s\S]*?<!--\/CLIENTS-->/, () => `<!--CLIENTS-->${copy.clientsSection}<!--/CLIENTS-->`);
+html = html.replace(/<section class="work[^"]*" id="work">/, `<section class="work${ctx.showcase.length < 10 ? ' few' : ''}" id="work">`);
+const out = {
+  ...renderAll(ctx), eventGrid: renderEvents(E), workEyebrow: copy.workEyebrow, workTitle: copy.workTitle,
+  stat4: `<b data-count="${copy.stat4.key}">${num(copy.stat4.key)}</b><span>${copy.stat4.label}</span>`
+};
 for (const [id, h] of Object.entries(out)) {
   const re = new RegExp(`(id="${id}"[^>]*>)<!--R-->[\\s\\S]*?<!--/R-->`);
   if (!re.test(html)) throw new Error(`marker missing for #${id}`);
@@ -30,7 +36,8 @@ for (const [id, h] of Object.entries(out)) {
 }
 html = html.replace(/(<b data-count="(\w+)">)[^<]*(<\/b>)/g, (_, a, k, b) => `${a}${num(k)}${k === 'merged' ? '+' : ''}${b}`);
 
-const desc = `Feras Almomani is a full-stack software engineer in Amman, Jordan: Drupal 11, PHP, JavaScript and Swift. ${num('merged')}+ merged pull requests across ${num('clientRepos')} production codebases, ${ctx.S.liveSites} live client sites, native macOS apps and NASA Space Apps hackathon projects.`;
+const fillCopy = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => num(k));
+const desc = `Feras Almomani is a full-stack software engineer in Amman, Jordan: Drupal 11, PHP, JavaScript and Swift. ${num('merged')}+ merged pull requests across ${num('clientRepos')} production codebases, ${fillCopy(copy.metaTail)}`;
 html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${desc}">`);
 html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="Drupal 11 · PHP · JavaScript · Swift. ${num('merged')}+ merged PRs across ${num('clientRepos')} production codebases.">`);
 
@@ -87,13 +94,13 @@ const ld = {
         };
       })
     },
-    {
+    ...(P.clients.length ? [{
       '@type': 'ItemList', '@id': SITE + '#client-work', name: 'Nerdberry client websites worked on by Feras Almomani as an employee',
       itemListElement: P.clients.filter((c) => c.url).map((c, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: { '@type': 'WebSite', name: c.name, url: c.url, description: c.note, contributor: person, creator: { '@type': 'Organization', name: 'Nerdberry', url: 'https://nerdberryinc.com' } }
       }))
-    }
+    }] : [])
   ]
 };
 const jsonScript = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -151,7 +158,7 @@ const md = [];
 md.push(`# ${P.name}`, '', `> ${P.title} based in ${P.location}. ${fill(P.summary)}`, '');
 md.push('## Quick facts', '',
   `- Role: ${P.experience[0].role} at ${P.experience[0].company} (${P.experience[0].dates}), ${P.experience[0].location}`,
-  `- Track record: ${num('merged')}+ merged pull requests, ${num('commits')}+ commits, ${num('clientRepos')} production codebases, ${ctx.S.liveSites} live client sites`,
+  `- Track record: ${num('merged')}+ merged pull requests, ${num('commits')}+ commits, ${num('clientRepos')} production codebases${ctx.S.liveSites ? `, ${ctx.S.liveSites} live client sites` : ''}`,
   `- Education: ${P.education.degree}, ${P.education.school} (${P.education.dates})`,
   `- Open to: full-time software engineering roles`,
   `- Contact: ${P.email} · ${P.linkedin} · ${P.github}`,
@@ -167,7 +174,7 @@ for (const p of P.products) md.push(`- **${p.name}** (${p.kind}${p.status ? ', '
 md.push('', '## Hackathons and academic projects', '');
 for (const p of P.projects) md.push(`- **${p.name}** (${p.context}; ${p.stack}): ${p.bullets.join(' ')}${(p.links || []).map((l) => ` ${l.label}: ${l.url}`).join('')}`);
 if (P.lab?.length) { md.push('', '## Ventures and prototypes in progress', ''); for (const p of P.lab) md.push(`- **${p.name}** (${p.context}; ${p.stack}): ${p.desc}`); }
-md.push('', '## Client websites (company work as a Nerdberry employee, not freelance or personal; repositories are private)', '');
+if (ctx.clients.length) md.push('', '## Client websites (company work as a Nerdberry employee, not freelance or personal; repositories are private)', '');
 for (const c of ctx.clients) md.push(`- ${c.name}${c.url ? ` (${c.url})` : ''}: ${c.sector}. ${c.note}`);
 md.push('', '## Skills', '', ...P.skills.map((g) => `- ${g.group}: ${g.items.join(', ')}`));
 md.push('', '## Awards', '', ...P.awards.map((a) => `- ${a}`));

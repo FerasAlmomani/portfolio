@@ -6,12 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as D from 'docx';
+import { fullProfile } from '../scripts/company.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read = (p) => JSON.parse(readFileSync(path.join(root, p), 'utf8'));
 const stats = existsSync(path.join(root, 'data/stats.json')) ? read('data/stats.json') : {};
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => (stats[k] ?? '').toLocaleString('en-US'));
-const P = JSON.parse(fill(readFileSync(path.join(root, 'data/profile.json'), 'utf8')));
+const P = JSON.parse(fill(JSON.stringify(fullProfile())));
 const OUT = path.join(root, 'cv', 'Feras_Almomani_CV');
 const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 

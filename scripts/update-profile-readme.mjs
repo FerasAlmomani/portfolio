@@ -1,9 +1,10 @@
 // Rewrites the <!--STATS--> block of the GitHub profile README (../profile/README.md).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fullProfile } from './company.mjs';
 const f = new URL('../../profile/README.md', import.meta.url);
 if (!existsSync(f)) process.exit(0);
 const S = JSON.parse(readFileSync(new URL('../data/stats.json', import.meta.url)));
-const P = JSON.parse(readFileSync(new URL('../data/profile.json', import.meta.url)));
+const P = fullProfile();
 const n = (v) => Number(v).toLocaleString('en-US');
 const block = `<!--STATS-->
 | Merged PRs | Commits | Production codebases | Client sites live |

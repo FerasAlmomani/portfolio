@@ -6,11 +6,18 @@ export const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, 
 
 export function prepare(P, S) {
   S = { repos: {}, ...S };
+  P.clients ||= [];
   S.liveSites = P.clients.filter((c) => c.url).length;
+  S.ownProjects = P.products.length + P.projects.length + (P.lab || []).length;
   const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => (S[k] ?? '').toLocaleString('en-US'));
   const prCount = (c) => S.repos?.[c.repo] || 0;
   const clients = [...P.clients].sort((a, b) => prCount(b) - prCount(a));
-  return { P, S, fill, prCount, clients };
+  // 3D gallery: company sites when they are enabled, otherwise my own projects
+  const live = clients.filter((c) => c.shot && c.url);
+  const showcase = live.length
+    ? live.map((c) => ({ name: c.name, meta: 'Company project at Nerdberry · ' + c.sector + (prCount(c) ? ` · ${prCount(c)} PRs merged` : ''), note: c.note, url: c.url, shot: `assets/shots/${c.shot}.webp` }))
+    : [...P.products, ...P.projects].filter((p) => p.showcase && p.shot).map((p) => ({ ...p.showcase, meta: p.kind || p.context.split(' · ')[0], url: p.url || p.links[0].url, shot: p.shot }));
+  return { P, S, fill, prCount, clients, showcase };
 }
 
 const codeArt = {
@@ -22,9 +29,9 @@ export function renderAll(ctx) {
   const { P, S, fill, prCount, clients } = ctx;
   const out = {};
   out.summary = esc(fill(P.summary));
-  out.updated = esc(S.updated || 'recently');
+  if (clients.length) out.updated = esc(S.updated || 'recently');
 
-  out.clientGrid = clients.map((c) => {
+  if (clients.length) out.clientGrid = clients.map((c) => {
     const n = prCount(c);
     const tag = c.url ? 'a' : 'div';
     const attrs = c.url ? `href="${c.url}" target="_blank" rel="noopener"` : '';

@@ -11,7 +11,7 @@ const [P0, S0] = inline ? JSON.parse(inline.textContent) : await Promise.all([
   fetch('data/stats.json').then((r) => r.json()).catch(() => ({ repos: {} }))
 ]);
 const ctx = prepare(P0, S0);
-const { P, S, prCount, clients } = ctx;
+const { S } = ctx;
 // Sections are prerendered into the HTML at build time; only render what is empty.
 const html = renderAll(ctx);
 for (const [id, h] of Object.entries(html)) { const el = document.getElementById(id); if (el && !el.textContent.trim()) el.innerHTML = h; }
@@ -127,8 +127,8 @@ const pMat = new THREE.ShaderMaterial({
 const points = new THREE.Points(pGeo, pMat);
 scene.add(points);
 
-// Helix gallery of client screenshots
-const helixItems = clients.filter((c) => c.shot && c.url);
+// Helix gallery of project screenshots
+const helixItems = ctx.showcase;
 const helix = new THREE.Group(); scene.add(helix);
 const loader = new THREE.TextureLoader();
 const N = helixItems.length, STEP = (Math.PI * 2) / 7, DY = isMobile ? 1.0 : 1.15, RAD = isMobile ? 3.6 : 6;
@@ -150,7 +150,7 @@ const planes = helixItems.map((c, i) => {
 let texLoaded = false;
 function loadTextures() {
   if (texLoaded) return; texLoaded = true;
-  planes.forEach((m, i) => loader.load(`assets/shots/${helixItems[i].shot}.webp`, (tex) => {
+  planes.forEach((m, i) => loader.load(helixItems[i].shot, (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     m.material.map = tex; m.material.color.set(0xffffff); m.material.needsUpdate = true;
   }));
@@ -163,12 +163,12 @@ const card = { idx: $('#wcIdx'), name: $('#wcName'), meta: $('#wcMeta'), note: $
 let lastActive = -1;
 function setCard(i) {
   if (i === lastActive || !helixItems[i]) return; lastActive = i;
-  const c = helixItems[i], n = prCount(c);
+  const c = helixItems[i];
   card.idx.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
   card.name.textContent = c.name;
-  card.meta.textContent = 'Company project at Nerdberry · ' + c.sector + (n ? ` · ${n} PRs merged` : '');
+  card.meta.textContent = c.meta;
   card.note.textContent = c.note;
-  card.link.href = c.url; card.link.textContent = 'Visit ' + host(c.url) + ' ↗';
+  card.link.href = c.url; card.link.textContent = (/github\.io/.test(c.url) ? 'Open ' + c.name : 'Visit ' + host(c.url)) + ' ↗';
   if (window.gsap && !reduce) window.gsap.fromTo('#workCard', { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
 }
 setCard(0);
