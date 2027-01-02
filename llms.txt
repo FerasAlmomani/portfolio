@@ -1,11 +1,11 @@
 # Feras Almomani
 
-> Full-Stack Software Engineer based in Amman, Jordan. Full-stack software engineer with production experience shipping 721+ merged pull requests across 29 client codebases at Nerdberry: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.
+> Full-Stack Software Engineer based in Amman, Jordan. Full-stack software engineer with production experience shipping 774+ merged pull requests across 34 client codebases at Nerdberry: custom Drupal 11 and PHP modules, custom CRM modules and webhook integrations, Twig and JavaScript frontends, analytics and conversion tracking, technical SEO and Core Web Vitals. Hired full time after a five-month internship; built several production sites end to end as the sole developer and migrated live sites between servers. Also ships native macOS apps in Swift. AI-native engineer: an expert daily user of Claude Code, OpenAI Codex, Antigravity and Higgsfield, with agentic workflows, MCP tooling and LLM APIs that multiply delivery speed without lowering code quality. Strong CS fundamentals.
 
 ## Quick facts
 
 - Role: Software Engineer, Full-Stack (Drupal, PHP, JavaScript) at Nerdberry (01/2026 – Present), Amman, Jordan (on-site)
-- Track record: 721+ merged pull requests, 3,047+ commits, 29 production codebases, 23 live client sites
+- Track record: 774+ merged pull requests, 3,164+ commits, 34 production codebases, 23 live client sites
 - Education: B.Sc. Computer Science, Yarmouk University, Irbid, Jordan (10/2021 – 06/2025)
 - Open to: full-time software engineering roles
 - Contact: ferasalmomani1@gmail.com · https://www.linkedin.com/in/feras-almomani · https://github.com/FerasAlmomani
@@ -15,7 +15,7 @@
 
 ### Software Engineer, Full-Stack (Drupal, PHP, JavaScript), Nerdberry (01/2026 – Present, Amman, Jordan (on-site))
 
-- Shipped 721 merged pull requests (3,047+ commits) across 29 production client codebases for Canadian, UK and Jordanian businesses, including Eggstatic, The Backyard Smokehouse, Petra, The Bakers, Papaya Cleaning, Ektifa Academy, Hot HIIT Pilates, AC Brothers and FastLane Mechanics.
+- Shipped 774 merged pull requests (3,164+ commits) across 34 production client codebases for Canadian, UK and Jordanian businesses, including Eggstatic, The Backyard Smokehouse, Petra, The Bakers, Papaya Cleaning, Ektifa Academy, Hot HIIT Pilates, AC Brothers and FastLane Mechanics.
 - Led the greenfield Drupal 11 build for FastLane Mechanics on a component-driven stack: custom Radix / Bootstrap 5 subtheme, Vite asset pipeline and Single Directory Components, built from Figma.
 - Built client sites end to end as the sole developer (Papaya Cleaning, R&Y Painting, Hot HIIT Pilates, Vision Homes): pixel-accurate from Figma, fully editor-managed content, no hardcoded copy.
 - Designed WAAD Leads, a reusable Drupal module deployed on multiple sites that forwards Webform submissions to the company CRM by webhook, including career applications with resume uploads; added client- and server-side duplicate protection and isolated CRM failures so they never block a submission.
@@ -58,26 +58,26 @@ All client projects are company work done for Nerdberry as an employee, not free
 
 - Eggstatic (https://eggstatic.ca): Restaurant chain · Canada. Multi-branch EN/FR site: branch layouts, SEO, schema, tracking and LCP work.
 - The Backyard Smokehouse (https://thebackyardsmokehouse.ca): Restaurant chain · Canada. Lead and careers forms to CRM, server migration, ongoing features.
-- Papaya Cleaning (https://papayacleaning.com): Cleaning services. Built from scratch as sole developer on Drupal 11.
 - Petra Restaurant (https://petrarestaurants.ca): Restaurant · Mississauga. Careers webform end to end, lead integration, SEO.
 - The Bakers (https://thebakers.ca): Bakery · Mississauga. Drupal 11 site build and features.
+- Papaya Cleaning (https://papayacleaning.com): Cleaning services. Built from scratch as sole developer on Drupal 11.
 - Ektifa Academy (https://ektifa.uk): Education · UK. Bilingual Drupal 11 academy site with courses and events.
 - Hot HIIT Pilates (https://hothiitpilates.ca): Fitness studio. Built from scratch as sole developer.
-- Master Mechanic (https://mastermechanic.ca): Auto-repair network · 62 locations. Booking analytics: GTM/GA4 attribution, Google Ads conversions, Tekmetric webhooks and a Redshift-fed per-location dashboard.
 - AC Brothers (https://acbrothers.ca): Renovation · GTA. Service landing module with embedded PHP CTA form.
+- Master Mechanic (https://mastermechanic.ca): Auto-repair network · 62 locations. Booking analytics: GTM/GA4 attribution, Google Ads conversions, Tekmetric webhooks and a Redshift-fed per-location dashboard.
 - Nerdberry (https://nerdberryinc.com): Software agency · Next.js. Service pages, JSON-LD, sitemap and canonical fixes, responsive layouts.
 - FastLane Mechanics (https://fastlanemechanics.ca): Auto repair · Mississauga. Led greenfield Drupal 11 build: Radix, Vite, SDC.
 - R&Y Painting (https://rypainting.ca): Painting contractor · GTA. Built from scratch as sole developer.
 - Hair by Carmelo (https://hairbycarmelo.com): Salon. Drupal 11 features and server migration.
-- Vision Homes (https://visionhomesltd.ca): Renovation contractor · Mississauga. Built from scratch as sole developer; site plus client CRM.
 - Trades Connect (https://tradesc.ca): Contractor marketplace app · Canada. Drupal 11 marketing site for the TradesConnect app.
 - XYA (https://xyalife.com): Wellness tech. Drupal 11 site work.
+- Vision Homes (https://visionhomesltd.ca): Renovation contractor · Mississauga. Built from scratch as sole developer; site plus client CRM.
 - AboShkal (https://aboshkal.com): Architecture & interiors. Drupal 11 site and CRM work.
 - Summitra (https://summitra.ca): Roofing. Drupal 11 site work.
-- ARK Trader / Falak Solution (https://falaksolution.com): Fintech. Drupal 11 site work.
 - Zero2Mill (https://zero2mill.com): Venture studio. Drupal 11 main site.
-- Slider Byte (https://sliderbyte.ca): Restaurant. Site work.
+- ARK Trader / Falak Solution (https://falaksolution.com): Fintech. Drupal 11 site work.
 - Abdelrahman Visuals: Film production house. Dynamic Drupal build of a cinematic production-house site.
+- Slider Byte (https://sliderbyte.ca): Restaurant. Site work.
 - Madar Academy (https://madar-academy.co): Trading education. Bilingual EN/AR Drupal 11 site: courses, instructors, events and registration forms.
 - Remodifi (https://remodifi.ca): Bathroom renovation · GTA. Sole developer: reusable Drupal 11 starter (13 Paragraph section types, media, SEO) with enquiries sent to its own CRM.
 - Hot HIIT Pilates Studio CRM: Studio operations CRM. Custom Perfex/CodeIgniter module: class schedule, packages, multi-day events, branded customer emails.
